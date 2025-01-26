@@ -35,6 +35,28 @@ tidy_interest_by_region <- function(search_list, clean = F) {
  }
 
 
+#' prepare dataframe interest_by_city
+#' 
+#' @export
+tidy_interest_by_city <- function(search_list, clean = F) {
+  DF <- search_list$interest_by_city|> 
+    dplyr::mutate(hits = as.numeric(hits)) |> 
+    tibble::as_tibble()
+
+  if (clean){
+    DF|> dplyr::mutate(location = gsub("State of", "", location) |> trimws() )
+  } else {
+    DF
+  }
+ }
+
+
+# missing: 
+# $interest_by_country
+# $interest_by_dma
+# $related_topics
+# $related_queries
+
 #' search for trends in Google
 #'
 #' @description
@@ -73,7 +95,6 @@ search_trend <- function(...) {
 #'
 #' @export
 #'
-#' date_seq("2024-02-10", "2024-12-03", seq_by = "month")
 date_seq <- function(min_date, max_date, seq_by = "month", color = "ligthgrey") {
   # min_date <- min(pix_IOTime$date)
   # max_date <- max(pix_IOTime$date)
@@ -112,3 +133,6 @@ date_seq <- function(min_date, max_date, seq_by = "month", color = "ligthgrey") 
     fill = rep(color, n_items)
   )
 }
+
+# date_seq("2024-02-10", "2024-12-03", seq_by = "month")
+
