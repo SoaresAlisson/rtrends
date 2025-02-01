@@ -4,7 +4,7 @@
 \alias{tidy_interest_by_city}
 \title{prepare dataframe interest_by_city}
 \usage{
-tidy_interest_by_city(search_list, clean = F)
+tidy_interest_by_city(search_list)
 }
 \description{
 prepare dataframe interest_by_city

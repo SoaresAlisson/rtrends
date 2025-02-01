@@ -21,7 +21,13 @@ tidy_interest_over_time <- function(search_list, less_one = NA) {
 
 #' prepare dataframe interest_by_region
 #'
+#' @description
+#' transform list$interest_by_region into tibble, with appropriate data types
+#'
 #' @export
+#' @param search_list
+#' @param clean
+#'
 tidy_interest_by_region <- function(search_list, clean = F) {
   DF <- search_list$interest_by_region |> 
     dplyr::mutate(hits = as.numeric(hits)) |> 
@@ -38,16 +44,13 @@ tidy_interest_by_region <- function(search_list, clean = F) {
 #' prepare dataframe interest_by_city
 #' 
 #' @export
-tidy_interest_by_city <- function(search_list, clean = F) {
+tidy_interest_by_city <- function(search_list) {
   DF <- search_list$interest_by_city|> 
     dplyr::mutate(hits = as.numeric(hits)) |> 
-    tibble::as_tibble()
+    tibble::as_tibble() |>
+    dplyr::arrange(-hits)
 
-  if (clean){
-    DF|> dplyr::mutate(location = gsub("State of", "", location) |> trimws() )
-  } else {
-    DF
-  }
+  DF
  }
 
 
