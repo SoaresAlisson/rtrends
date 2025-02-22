@@ -62,4 +62,8 @@ This is a basic example which shows you how to solve a common problem:
 library(tidytRend)
 ## basic example code
 ```
+Dados do youtube
+Fizeram melhora no sistema de coleta em:
+- 12/05/2022
+- 10/01/2023
 

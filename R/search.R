@@ -6,7 +6,7 @@
 #' transform list$interest_over_time into tibble, with appropriate data types.
 #'
 #' @export
-tidy_interest_over_time <- function(search_list, less_one = NA) {
+interest_over_time <- function(search_list, less_one = NA) {
   # less_one <- "d1"
   # less_one <- NA
 
@@ -25,10 +25,10 @@ tidy_interest_over_time <- function(search_list, less_one = NA) {
 #' transform list$interest_by_region into tibble, with appropriate data types
 #'
 #' @export
-#' @param search_list
-#' @param clean
+#' @param search_list the search list from search_trend
+#' @param clean clean the location names, erasing "State of"
 #'
-tidy_interest_by_region <- function(search_list, clean = F) {
+interest_by_region <- function(search_list, clean = F) {
   DF <- search_list$interest_by_region |> 
     dplyr::mutate(hits = as.numeric(hits)) |> 
     tibble::as_tibble()
@@ -44,8 +44,8 @@ tidy_interest_by_region <- function(search_list, clean = F) {
 #' prepare dataframe interest_by_city
 #' 
 #' @export
-tidy_interest_by_city <- function(search_list) {
-  DF <- search_list$interest_by_city|> 
+interest_by_city <- function(search_list) {
+  DF <- search_list$interest_by_city  |> 
     dplyr::mutate(hits = as.numeric(hits)) |> 
     tibble::as_tibble() |>
     dplyr::arrange(-hits)
@@ -53,6 +53,29 @@ tidy_interest_by_city <- function(search_list) {
   DF
  }
 
+
+#' prepare dataframe interest_by_city
+#' 
+#' @export
+interest_by_country <- function(search_list) {
+  DF <- search_list$interest_by_country |> 
+    dplyr::mutate(hits = as.numeric(hits)) |> 
+    tibble::as_tibble() |>
+    dplyr::arrange(-hits)
+
+  DF
+ }
+
+
+#' prepare dataframe interest_by_dma
+#' 
+#' @export
+interest_by_dma <- function(search_list) {
+  search_list$interest_by_dma |>
+    dplyr::mutate(hits = as.numeric(hits)) |> 
+    tibble::as_tibble() |>
+    dplyr::arrange(-hits)
+}
 
 # missing: 
 # $interest_by_country
@@ -85,7 +108,7 @@ search_trend <- function(...) {
     # tz = 0,
     # onlyInterest = FALSE
   )
-  tidy_interest_over_time(g_trend)
+  interest_over_time(g_trend)
   # g_trend$interest_over_time |>
   #   dplyr::mutate(
   #     hits = gsub("<1", less_one, hits),
@@ -93,49 +116,4 @@ search_trend <- function(...) {
   #     date = as.Date(date)
   #   ) |> tibble::as_tibble()
 }
-
-#' generate date sequence to use with geom_rect
-#'
-#' @export
-#'
-date_seq <- function(min_date, max_date, seq_by = "month", color = "ligthgrey") {
-  # min_date <- min(pix_IOTime$date)
-  # max_date <- max(pix_IOTime$date)
-  # seq(min_date, max_date, 30)
-
-  # Define the start and end dates
-  # start_date <- as.Date("2023-01-15")
-  # end_date <- as.Date("2024-07-20")
-
-  # Find the first day of the month for the start date
-  # start_month <- as.Date(paste(format(as.Date(min_date), "%Y-%m"), "-01", sep = ""))
-  start_month <- as.Date(min_date)
-  # Find the first day of the month for the end date
-  end_month <- as.Date(paste(format(as.Date(max_date), "%Y-%m"), "-01", sep = ""))
-
-  # Generate a sequence of dates with all first days of months between the start and end months
-  date_sequence <- seq(from = start_month, to = end_month, by = seq_by)
-
-  df <- data.frame(date_sequence) |> dplyr::mutate(id = row_number(), is_pair = (id %% 2 == 0))
-  pair_seq <- df |>
-    dplyr::filter(is_pair) |>
-    pull(date_sequence)
-  odd_seq <- df |>
-    dplyr::filter(!is_pair) |>
-    pull(date_sequence)
-
-  n_items <- min(length(pair_seq), length(odd_seq))
-
-  data.frame(
-    # xmin = as.Date(c('2023-03-01', '2023-07-01')),
-    xmin = odd_seq[1:n_items],
-    # xmax = as.Date(c('2023-05-01', '2023-09-01')),
-    xmax = pair_seq,
-    ymin = 0,
-    ymax = 100,
-    fill = rep(color, n_items)
-  )
-}
-
-# date_seq("2024-02-10", "2024-12-03", seq_by = "month")
 

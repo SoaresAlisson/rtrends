@@ -19,6 +19,13 @@ v_line(
   add_line = FALSE
 )
 }
+\arguments{
+\item{ggp}{ggplot object}
+
+\item{x_data}{date to add vertical line and text}
+
+\item{color}{color of line and text}
+}
 \description{
 Add vertical line and/or text near it
 }

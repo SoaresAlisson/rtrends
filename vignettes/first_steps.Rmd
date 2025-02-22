@@ -13,6 +13,13 @@ Make a search
 ```{r}
 search_trend("PIX", )
 ```
+ISO3166-2 country code
+
+To find the timezone names, use the native function:
+
+```{r}
+OlsonNames()
+```
 
 
 
