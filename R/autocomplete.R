@@ -2,7 +2,9 @@
 #'
 #'  @description
 #' function to search for the category of the searched term. The results varies
-#' with the local of the search.
+#' with the local of the search. It uses the Google Knowledge Graph ID.
+#'
+#' @returns tibble with type, mid (Machine ID) and title
 #'
 #' @param term term to be searched
 #' @param lang language
@@ -31,5 +33,5 @@ search_category <- function(term, lang = "pt-BR", tz = 180) {
   json$default$topics |>
     tibble::as_tibble() |>
     dplyr::select(type, mid, title )
-
+# TODO. search não retorna nada, como em Pizzagate
 }

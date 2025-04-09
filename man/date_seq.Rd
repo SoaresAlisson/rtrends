@@ -14,5 +14,5 @@ date_seq(
 )
 }
 \description{
-generate date sequence to use with geom_rect
+generate date sequence to use with geom_rect or geom_bg_dates().
 }

@@ -5,26 +5,39 @@
 \title{Add vertical line and/or text near it}
 \usage{
 v_line(
-  ggp,
   x_data,
   color = "red",
   alpha = 0.9,
-  linetype = c("dotted", "dashed")[1],
-  lab_txt,
+  lab_txt = "",
   angle_txt = 0,
   size = 8,
-  y_txt = 40,
-  x_dist = 20,
   alpha_txt = 0.7,
-  add_line = FALSE
+  y_dist = 40,
+  x_dist = 20,
+  add_line = FALSE,
+  linetype = c("dotted", "dashed")[1]
 )
 }
 \arguments{
-\item{ggp}{ggplot object}
-
 \item{x_data}{date to add vertical line and text}
 
 \item{color}{color of line and text}
+
+\item{alpha}{alpha of line and text}
+
+\item{lab_txt}{text to add near line}
+
+\item{angle_txt}{angle of text}
+
+\item{size}{size of text}
+
+\item{x_dist}{distance between line and text in x axis}
+
+\item{linetype}{linetype of line}
+
+\item{ggp}{ggplot object}
+
+\item{y_txt}{position of text in y axis}
 }
 \description{
 Add vertical line and/or text near it

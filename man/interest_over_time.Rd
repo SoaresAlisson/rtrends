@@ -6,6 +6,11 @@
 \usage{
 interest_over_time(search_list, less_one = NA)
 }
+\arguments{
+\item{search_list}{the search list from search_trend}
+
+\item{less_one}{the value to replace "<1"}
+}
 \description{
-transform list$interest_over_time into tibble, with appropriate data types.
+transform list$interest_over_time into tibble, with appropriate data types in columns.
 }

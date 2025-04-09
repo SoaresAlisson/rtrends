@@ -3,14 +3,12 @@
 %   R/search.sync-conflict-20250215-164523-OMI47BX.R
 \name{interest_by_country}
 \alias{interest_by_country}
-\title{prepare dataframe interest_by_city}
+\title{interest_by_country in tidyformat}
 \usage{
 interest_by_country(search_list)
 
 interest_by_country(search_list)
 }
 \description{
-prepare dataframe interest_by_city
-
-prepare dataframe interest_by_city
+prepare dataframe interest_by_country
 }

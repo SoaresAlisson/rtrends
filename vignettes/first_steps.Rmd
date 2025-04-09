@@ -10,7 +10,7 @@ After installing the package:
 library(tidytRend)
 ```
 Make a search
-```{r}
+```{r search}
 search_trend("PIX", )
 ```
 ISO3166-2 country code
@@ -21,5 +21,5 @@ To find the timezone names, use the native function:
 OlsonNames()
 ```
 
-
+IS possible to search for categories without the need of the API key.
 

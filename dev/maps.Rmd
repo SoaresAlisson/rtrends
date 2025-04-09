@@ -1,0 +1,118 @@
+
+Package [rnaturalearth](https://cran.r-project.org/web/packages/rnaturalearth/index.html)
+TODO: checar se plota congos
+
+```{r tribble subs}
+countries_subs <- tibble::tribble(
+  ~gtrends, ~rnaturalearth,
+  "Bahamas", "The Bahamas",
+  "Bosnia \\& Herzegovina", "Bosnia and Herzegovina",
+  "China", "People's Republic of China",
+  "Czechia", "Czech Republic",
+  # "Cocos Islands","Cocos (Keeling) Islands",
+  # "Cocos \\(Keeling\\) Islands", "Cocos Islands",
+  "Congo - Kinshasa", "Democratic Republic of the Congo",
+  "Congo . Brazzaville", "Republic of Congo",
+  "Congo - Brazzaville", "Republic of Congo",
+  "Côte d’Ivoire", "Ivory Coast",
+  # "São Tomé \\& Príncipe", "Sao Tome and Principe",
+  # "St. Pierre \\& Miquelon", "Saint Pierre and Miquelon",
+  # "São Tomé \\& Príncipe", "Sao Tome and Principe",
+  # "Turks \\& Caicos Islands", "Turks and Caicos Islands",
+  # "United Kingdom", "UK",
+  # "Wallis & Futuna", "Wallis and Futuna"
+  "Gambia", "The Gambia",
+  "Myanmar (Burma)", "Myanmar",
+  "Timor-Leste", "East Timor",
+  "Trinidad & Tobago", "Trinidad and Tobago",
+  "United States", "United States of America"
+)
+```
+
+```{r select rnaturalearth, rename, str_subs country names }
+WorldData <- rnaturalearth::ne_countries() |>
+  dplyr::filter(continent != "Antarctica") |>
+  dplyr::select(name_en, postal, su_a3, continent, geometry)  |>
+  dplyr::rename(location =name_en)  |>
+  dplyr::mutate(location = stringr::str_replace_all(location, tibble::deframe(countries_subs[,c(2,1)])))
+
+save(WorldData ,file= "./data/WorldData.RData")
+```
+
+```{r }
+DF <- gtrend |>
+  interest_by_country() |>
+  dplyr::mutate(location = stringr::str_replace_all(location, tibble::deframe(countries_subs2))) |>
+
+
+DF <- gtrend |>
+  interest_by_country() |>
+  normalize_countries()
+
+map_df <- left_join(DF, WorldData, by = join_by("location" == "name_en")) |>
+  rename(name = location) |>
+  select(name, hits, geometry)
+
+worldmap <- map_df |> 
+  sf::st_as_sf() |>
+  ggplot() +
+  geom_sf(color = "white", aes(fill = hits)) +
+  scale_fill_continuous(low = "thistle2", high = "darkred", guide = "colorbar") +
+  # https://r-charts.com/spatial/maps-ggplot2/
+  # geom_sf_label(aes(label = name), size = 2)
+  # geom_text_repel(aes(label = name, geometry = geometry), stat = "sf_coordinates", size = 3) +
+  theme_bw() +
+  #theme_padrao +
+  theme(
+    legend.position = c(.09, .3),
+    # legend.position = "top", 
+    axis.text.x = element_blank(),
+    axis.text.y = element_blank()
+    # legend.title = element_text("hits")
+  ) +
+  # theme(legend.position = "bottom", , legend.title  = "hits") +
+  labs(fill = "Hits", 
+    title = f('Googe Searches for "{term}"'), 
+    # x = "", y = "" 
+  )
+
+worldmap
+file_name <- f("./google_trends/Map_world_google_{term}.png")
+# ggsave(file_name , height = 7)
+```
+
+```{r fun}
+plot_wmap <- function( gtrend) {
+
+  map_df <- left_join(DF, WorldData, by = join_by("location" == "name_en")) |>
+    dplyr::rename(name = location) |>
+    dplyr::select(name, hits, geometry)
+
+  worldmap <- map_df |> 
+    sf::st_as_sf() |>
+      ggplot2::ggplot() +
+    geom_sf(color = "white", aes(fill = hits)) +
+    ggplot2::scale_fill_continuous(low = "thistle2", high = "darkred", guide = "colorbar") +
+    # https://r-charts.com/spatial/maps-ggplot2/
+    # geom_sf_label(aes(label = name), size = 2)
+    # geom_text_repel(aes(label = name, geometry = geometry), stat = "sf_coordinates", size = 3) +
+    ggplot2::theme_bw() +
+    #theme_padrao +
+    ggplot2::theme(
+      legend.position = c(.09, .3),
+      # legend.position = "top", 
+      axis.text.x = element_blank(),
+      axis.text.y = element_blank()
+      # legend.title = element_text("hits")
+    ) +
+    # theme(legend.position = "bottom", , legend.title  = "hits") +
+    ggplot2::labs(fill = "Hits", 
+      title = f('Googe Searches for "{term}"'), 
+      # x = "", y = "" 
+    ) 
+}
+
+```
+
+
+

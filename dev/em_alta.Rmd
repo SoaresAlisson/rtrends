@@ -1,0 +1,275 @@
+```{r ll}
+sto::ll("rvest dplyr gt tictoc")
+options(browser = "firefox")
+```
+
+Não há função para isso disponivel no pacote:
+https://github.com/PMassicotte/gtrendsR/issues/358
+2020:
+- I was wondering if it's possible to get the list of trending search, so without searching only a keyword, just grab the top searches of the day for example ?
+- Not at the moment, but that would be a great addition to make.
+
+https://trends.google.com/trending?geo=BR&hl=pt-BR
+
+nos últimos 7 dias
+https://trends.google.com/trending?geo=BR&hl=pt-BR&hours=168
+
+```{r arquivo local}
+planilha <- list.files("./dev", pattern = "csv", full.names = TRUE) |> read.csv() |> tibble::as_tibble()
+planilha |> gt() 
+planilha |> glimpse() 
+planilha  |> head(1) |> pull(Detalhamento.da.tendência)
+```
+
+```{r URL }
+URL <- "https://trends.google.com/trending?geo=BR&hl=pt-BR&hours=168" 
+pagina <- read_html(URL) 
+
+pagina |> html_elements("tr td")
+
+```
+```{r testando}
+# create environment in which to put cookie_handler
+.pkgenv <- new.env(parent = emptyenv())
+
+page <- curl::curl_fetch_memory(URL, handle = .pkgenv[["cookie_handler"]])
+page <- curl::curl_fetch_memory(URL)
+
+glimpse(page)
+
+page[["headers"]]  |> 
+  # page$headers  |> 
+  rawToChar() |> 
+  # unlist() |> 
+  # strsplit("\r\n") |> 
+  yaml::read_yaml(text=_)
+
+header <- page[["headers"]] |> rawToChar() |> strsplit("\r\n")  |> unlist() |> stringi::stri_remove_empty() 
+
+page_content_html <- page[["content"]] |> rawToChar()|> 
+  # strsplit("\r\n")  |> unlist() #|> stringi::stri_remove_empty() 
+  rvest::read_html()
+
+page_content <- rawToChar( page[["content"]]) 
+Encoding(page_content) <- "UTF-8"
+
+myjs <- jsonlite::fromJSON(substring(page_content, first = 6))
+```
+```{r, o que funciona}
+page <- curl::curl_fetch_memory(URL)
+
+header <- page[["headers"]]  |> rawToChar() |> strsplit("\r\n")  |> unlist() |> stringi::stri_remove_empty() 
+
+page_content_html <- page[["content"]] |> rawToChar()|> 
+  rvest::read_html()
+
+page_content_html 
+```
+
+## json xdr
+```{r httr2}
+page <- httr2::request("https://trends.google.com.br/_/TrendsUi/data/batchexecute") |>
+  httr2::req_method("POST") |>
+  httr2::req_url_query(
+    rpcids = "i0OFE",
+    `source-path` = "/trending",
+    f.sid = "7661340096070770061",
+    bl = "boq_trends-boq-servers-frontend_20250129.03_p0",
+    hl = "pt-BR",
+    `_reqid` = "748516",
+    rt = "c"
+  ) |>
+  httr2::req_headers(
+    `User-Agent` = "Mozilla/5.0 (X11; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0",
+    Accept = "*/*",
+    `Accept-Language` = "pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3",
+    `Accept-Encoding` = "gzip, deflate, br, zstd",
+    Referer = "https://trends.google.com.br/",
+    `X-Same-Domain` = "1",
+    Origin = "https://trends.google.com.br",
+    Connection = "keep-alive",
+    Cookie = "NID=521=mfNL41B2wznYUY7O5MIVb_5OKVHXTwJUu7_MAWD4yQC3PHEGGZEB3ammyUzwj6T6cjLThPxAsLhzvukDZi11jLQdANOsrlijGlpgesaOmjWH3MbmsjwxAH1RjImDirZq6ZHmpEijikNQ3lkrfuqEeEXwCYbdN7IXUunHdRN8xNzzoJygZPhSxVMj8jB6oisCDiM64Sr7stsOgwPIoBC8DcbEFDUR44GPudgtzT4a2djVAuWHbbINcbrIyNTog_9994f2e8hI-HU3DLkp; AEC=AVcja2fAhUwbptZkn5hAAj00c58oDKJSh8RX7ZkxdccucRT-nke6P4jY4_4; _ga_VWZPXDNJJB=GS1.1.1738254514.9.1.1738254575.0.0.0; _ga=GA1.4.1028506504.1736394369; OGPC=19037049-1:19046228-1:; OTZ=7915888_68_64_73560_68_416340; _gid=GA1.4.254365773.1738205350; _gat_gtag_UA_4401283=1",
+    `Sec-Fetch-Dest` = "empty",
+    `Sec-Fetch-Mode` = "cors",
+    `Sec-Fetch-Site` = "same-origin",
+    Priority = "u=0",
+    TE = "trailers"
+  ) |>
+  httr2::req_body_raw(
+    "f.req=%5B%5B%5B%22i0OFE%22%2C%22%5Bnull%2Cnull%2C%5C%22BR%5C%22%2C0%2C%5C%22en%5C%22%2C48%2C1%5D%22%2Cnull%2C%22generic%22%5D%5D%5D&",
+    type = "application/x-www-form-urlencoded"
+  ) |>
+  httr2::req_perform()
+
+saveRDS(page, "./dev/page.rds")
+```
+```{r}
+page <- readRDS("./dev/page.rds")
+
+pagebody <- page$body |> rawToChar() |> 
+  strsplit("\n") |> unlist() 
+
+pagebody[4] |> 
+  #substr(1, 500)
+   gsub('\\"', '"', x=_) |> 
+  gsub("(^.*]]).*", "\\1", x=_) |> 
+  tidyjson::spread_all() 
+
+pagebody[4]  |>
+# paste0("{", pagebody[4], "}") |> 
+  jsonlite::validate()
+
+pagebody[4] |> substr(1, 5937)
+
+lista <-
+(pagebody[4] |> 
+# substr(1, 500)
+   gsub('\\"', '"', x=_) |> 
+    # gsub(")]}'", "", x=_) |> 
+  jsonlite::fromJSON(simplifyVector =F)
+# |>   jsonlite::prettify() 
+   |> unlist()
+  # |> slice(1)
+  %>% .[3]
+  # |> tidyjson::spread_all() 
+  |> jsonlite::fromJSON(simplifyDataFrame =T)
+  # |> purrr::pluck(3)
+)
+
+lapply(lista, length)
+glimpse(lista)
+lista[2] |> glimpse()
+lista[[2]]|> glimpse()
+lista[[2]]|> lapply(length) |> unlist()
+
+lista[2] |> lapply(dplyr::bind_rows )
+
+(lista[[2]][1]
+  |> tibble::enframe()
+  |> tidyr::unnest_wider(value)
+)
+
+n1 = 2 
+n2 = 1
+
+list_item <- lista[[n1]][n2]
+
+|> dplyr::bind_rows()
+
+```
+
+```{r}
+planilha 
+planilha |> glimpse() 
+
+n1 = 2 
+n2 = 1
+
+
+lista[[2]][3]
+
+list_item <- lista[[n1]][n2]
+list_item 
+list_item[[1]][[12]][,1] |> sapply( / 1000)
+
+
+
+make_df <- function(list_obj){
+  lista <- list_obj
+
+  make_df_mini <- function(matriz) {
+    tibble::tibble(
+      # date = (as.numeric(matriz[,1]) /1000) |> as.POSIXct( origin = "1970-01-01", tz = "UTC"),
+      # date = (as.numeric(matriz[,1]) /100) |> as.POSIXct( origin = "1970-01-01", tz = "UTC"),
+      date = as.numeric(matriz[,1]),
+      lang = matriz[,2],
+      place = matriz[,3]
+  )
+  }
+
+  make_df_line <- function(line_n) {
+    list_item <- lista[[n1]][line_n]
+        
+    tibble(
+      trends = list_item[[1]][[1]] , 
+      search_volume = list_item[[1]][[7]] , 
+      date = list_item[[1]][[4]] |> as.POSIXct( origin = "1970-01-01", tz = "UTC") , 
+      date2 = list_item[[1]][[5]] |> as.POSIXct( origin = "1970-01-01", tz = "UTC") , 
+      details = list(list_item[[1]][[10]] ), 
+      unknown2 = list_item[[1]][[2]] , 
+      unknown3 = list_item[[1]][[3]] , 
+      # unknown5 = list_item[[1]][[5]] , 
+      unknown6 = list_item[[1]][[6]] , 
+      unknown8 = list_item[[1]][[8]] , 
+      unknown9 = list_item[[1]][[9]] , 
+      # unknown11 = list_item[[1]][[11]] , 
+      unknown11 = list(list_item[[1]][[11]] ), 
+      # unknown12 = list(list_item[[1]][[12]] ), 
+      # unknown12 = lapply(list_item[[1]][[12]], make_df2  ), 
+      # unknown12 = make_df2(list_item[[1]][[12]]) 
+      unknown12 = list( make_df_mini(list_item[[1]][[12]]) )
+    )  
+  }
+
+  lapply(1:length(lista[[2]]), make_df_line) |> 
+      dplyr::bind_rows() |> 
+    dplyr::arrange(-search_volume) 
+
+}
+
+  # dplyr::mutate(unknown12 = lapply(unknown12 , make_df_mini))
+# make_df(lista) 
+DF <- make_df(lista) 
+DF 
+DF$trends 
+DF$unknown3 
+DF$unknown9 
+# DF$unknown5  |>  as.POSIXct( origin = "1970-01-01", tz = "UTC")
+DF$unknown12 
+DF[1,]$details
+DF[10,] |> select(search_volume, details, unknown11)  |> unlist()
+
+  #pull(search_volume, details, unknown11)
+    
+  }
+DF$unknown12[[1]] |> class()
+DF$unknown12[[2]] #|> make_df2()
+# lapply(DF$unknown12, make_df2 )
+```
+```{r unkn 9}
+categorias <- as_tibble(gtrendsR::categories) |> mutate(id = as.numeric(id))  |> unique()
+categorias |> filter(id == 800)
+categorias |> unique() |> arrange(-id) 
+
+count_un11 <- dplyr::count( DF, unknown9) |> 
+  rename(id = unknown9) 
+
+arrange(count_un11, desc(n) )
+
+count_un11  |> left_join(unique(categorias), by = "id")
+
+filter(categorias , grepl("(?i)\\bsport", name))
+filter(categorias , id == 100)
+DF |> filter(unknown9 == 100)  |> pull(trends)
+filter(categorias , id == 200)
+DF |> filter(unknown9 == 200)  |> pull(trends)
+filter(categorias , id == 300)
+DF |> filter(unknown9 == 300)  |> pull(trends)
+filter(categorias , id == 75)
+DF |> filter(unknown9 == 75)  |> pull(trends)
+DF |> filter(unknown9 == 1000)  |> pull(trends)
+DF |> filter(unknown9 != 1000)  |> pull(trends)
+```
+```{r unk 11}
+DF$unknown11 
+DF$unknown11  |> unlist() 
+
+```
+
+
+
+
+
+
+Trend breakdown
+A trend may consist of multiple queries that are variants of the same search or considered to be related. Trend breakdown details these queries.

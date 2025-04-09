@@ -1,0 +1,46 @@
+https://gs.statcounter.com/
+
+https://gs.statcounter.com/faq#methodology
+
+
+What methodology is used to calculate Statcounter Global Stats?
+
+Statcounter is a web analytics service. Our tracking code is installed on more than 1.5 million sites globally. These sites cover various activities and geographic locations. Every month, we record billions of page views to these sites. For each page view, we analyse the browser/operating system/screen resolution used and we establish if the page view is from a mobile device. For our search engine stats, we analyze every page view referred by a search engine. For our social media stats, we analyze every page view referred by a social media site. We summarize all this data to get our Global Stats information.
+
+We provide independent, unbiased stats on internet usage trends. We do not collate our stats with any other information sources. No artificial weightings are used. We remove bot activity and make a small adjustment to our browser stats for prerendering in Google Chrome. Aside from those adjustments, we publish the data as we record it.
+
+In other words we calculate our Global Stats on the basis of more than 5 billion page views per month, by people from all over the world onto our 1.5 million+ member sites.
+
+By collating our data in this way, we track the activity of third party visitors to our member websites. We do not calculate our stats based on the activity of our members alone. This helps to minimise bias in the data and achieve a random sample.
+
+In July 2022, our global sample consisted of 5.3 billion page views (US: 1 billion); 885 million of these were search engine referrals (US: 142 million); 177 million of these were social media referrals (US: 58 million).
+What are search engine referrals?
+
+Our search engine stats are based on what we call **search engine referrals**, not the ~~number of searches performed~~.
+
+This is how a search engine referral is tracked by us.
+
+- A person opens a search engine in their web browser or clicks/taps into a browser search box.
+- They enter their search and look at the search engine results page.
+- They click/tap on a website from the search engine results page and load the desired website.
+If that website has the statcounter code installed, that search will be tracked as a search engine referral by us.
+If that website does not have the statcounter code installed then no search engine referral will be tracked by us.
+If that person never clicks on any website result then no search engine referral will be tracked by us.
+If that person clicks/taps on multiple websites from the search engine results page, each website that has the statcounter code installed and is loaded will be tracked as another search engine referral by us.
+
+```{r}
+URL <- "https://gs.statcounter.com/search-engine-market-share/all/chart.php?device=Desktop%20%26%20Mobile%20%26%20Tablet%20%26%20Console&device_hidden=desktop%2Bmobile%2Btablet%2Bconsole&multi-device=true&statType_hidden=search_engine&region_hidden=RU&granularity=monthly&statType=Search%20Engine&region=Russian%20Federation&fromInt=202402&toInt=202502&fromMonthYear=2024-02&toMonthYear=2025-02&csv=1"
+
+URL |> URLdecode() 
+country <- "Russian Federation"
+country2 <- "RU"
+date1 <- "2024-02"
+date2 <- "2025-02"
+URL <-f("https://gs.statcounter.com/search-engine-market-share/all/chart.php?device=Desktop & Mobile & Tablet & Console&device_hidden=desktop+mobile+tablet+console&multi-device=true&statType_hidden=search_engine&region_hidden={country2}&granularity=monthly&statType=Search Engine&region={country}&fromInt=202402&toInt=202502&fromMonthYear={date1}&toMonthYear={date2}&csv=1")
+
+```
+```{r curl}
+curl(URL)
+````
+
+

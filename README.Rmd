@@ -17,9 +17,9 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 <!-- badges: end -->
-
-The goal of tidytRend is to capture dta from google trends and return it in tibble format, ready to use.
-It relies on [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that returns all data as pure text.
+The package {tidytRend} returns data from user searches in Google and YouTube.
+The goal of tidytRend is to capture data from Google Trends and return it in tibble format, ready to use.
+It relies on [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that returns all data as pure text and tidytRend does some of the post processing.
 tidyTrend format the integers anda dates so is ready to use, in tibble instead of traditional data frame.
 
 ## Installation
@@ -37,10 +37,9 @@ pak::pkg_install("PMassicotte/gtrendsR")
 ```{r devtools grtends, eval =F}
 devtools::install_github("PMassicotte/gtrendsR")
 ```
-```
 
 Option 1: install using [{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
-``` r
+```r
 # install.packages("pak")
 pak::pkg_install("SoaresAlisson/tidytRend")
 ```

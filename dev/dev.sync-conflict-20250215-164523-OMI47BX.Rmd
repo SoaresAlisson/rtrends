@@ -1,0 +1,132 @@
+
+```{r ll}
+devtools::
+sto::ll("sto dplyr gtrendsR ggplot2")
+detach("package:gtrendsR", unload=TRUE)
+options(browser = "firefox")
+```
+```{r available}
+available::available("tidytRend") # TRUE
+```
+```{r build_readme/  vignette}
+usethis::use_readme_rmd()
+devtools::build_vignettes("vignettes")
+devtools::build_vignettes("vignettes/codifing.Rmd")
+These files can be checked into version control, so they can be viewed with browseVignettes() and vignette() if the package has been loaded with load_all()
+browseVignettes() # mostra todos vignetes de todos pacotes
+vignette()
+# roxygen2::namespace()
+# usethis::use_readme_rmd()
+usethis::use_github()
+usethis::use_github_links() #  If a package is already connected to a remote GitHub repository, usethis::use_github_links() can be called to just add the relevant links to DESCRIPTION.'use_github_links()'
+# usethis::use_data_table() # creates all the boilerplate. https://usethis.r-lib.org/reference/use_data_table.html
+devtools::build_readme() # locates your README.Rmd and builds it into a README.md
+devtools::build_manual() # Create package pdf manual
+# usethis::use_pkgdown() # is a function you run once and it does the initial, minimal setup necessary to start using pkgdown:
+pkgdown::build_site_github_pages()
+# pkgdown::build_site() # is a function you’ll call repeatedly, to re-render your site locally. In an extremely barebones package, https://r-pkgs.org/website.html
+# devtools::build_site() # Execute pkgdown build_site in a package
+# build_site() is a shortcut for pkgdown::build_site()
+```
+
+## search
+```{r basic search}
+# Google Trends categories.
+categories |> head()
+
+gtrendsR::gtrends(keyword = "obama", geo = "US-AL-630")
+
+keywords = "PIX"
+
+trend <- gtrendsR::gtrends(
+    keyword = keywords,
+    time = "now 7-d"
+    )
+
+```
+```{r search_trend}
+# pix <- search_trend("PIX", geo = "BR",  time = "2020-09-01 2025-01-17") 
+# saveRDS(pix, "./dev/pix.Rds")
+pix <- readRDS("./dev/pix.Rds")
+```
+```{r}
+years <- lubridate::year(pix$date) 
+max(years)
+min(years)
+criacao_pix  <- "2020-11-16" |> as.Date()
+color_vec <- rep("lightgray", length(x_min))
+x_min <- as.Date(c(min(pix$date), '2023-01-01', '2025-01-01' ))
+# Define periods to highlight
+highlight_periods <- data.frame(
+  # xmin = as.Date(c('2023-03-01', '2023-07-01')),
+  xmin = x_min,
+  # xmax = as.Date(c('2023-05-01', '2023-09-01')),
+  xmax = as.Date(c('2022-01-01', '2024-01-01', max(pix$date))),
+  ymin = 0,
+  ymax = 100,
+  fill = color_vec 
+) 
+
+pix |> 
+  ggplot(aes(x=date, y = hits), fill = keyword) +
+  # geom_col(alpha=0.7, size=1) +
+  geom_line(alpha=0.3, size=1) +
+    geom_rect(data = highlight_periods, aes(xmin = xmin, xmax = xmax, 
+                                          ymin = ymin, ymax = ymax, fill = fill), 
+                                          alpha = 0.15, inherit.aes = FALSE) +
+  # scale_fill_manual(values = c("lightblue", "lightgreen")) +
+  scale_fill_manual(values = color_vec ) +
+  theme_minimal()+
+  theme(legend.position = "none") +
+  scale_color_manual(values = c("lightblue")) +
+  geom_vline(xintercept = criacao_pix, color = "red", alpha = 0.9, linetype= c("dotted", "dashed")[2]) +
+  annotate("text", x = (criacao_pix + 50), y=50, label="Criação do PIX", angle=90, size=10, color="gray") +
+  labs(title = 'Buscas por "Pix" no Google', 
+    x = "Ano", y = "Valores (0 a 100)") 
+```
+
+# Dataframe 
+```{r tempo}
+"now 1-H"; Last hour
+"now 4-H" Last four hours
+"now 1-d" Last day
+"now 7-d" Last seven days
+"today 1-m" Past 30 days
+"today 3-m" Past 90 days
+"today 12-m" Past 12 months
+"today+5-y" Last five years (default)
+"all" Since the beginning of Google Trends (2004) 
+```
+```{r request simples}
+"https://trends.google.com.br/trends/explore?geo=BR&q=bet&hl=pt-BR" |>
+  httr2::request() |>
+  httr2::req_perform()
+# retorna 429 too many request
+```
+# search by 
+```{r}
+search_trend <- function(keyword, summarize = FALSE ) {
+
+  # gtrends categories
+  # categories para ser usado no left_join
+
+  if (summarize ){
+
+    dplyr::left_join(
+      (GR_categories_GT |> dplyr::rename(keyword = mid) ),
+      int_time  
+    )
+
+  }
+}
+```
+
+
+
+
+
+
+
+
+
+

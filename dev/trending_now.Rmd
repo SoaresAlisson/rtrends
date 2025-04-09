@@ -1,0 +1,71 @@
+
+captando supostamente do csv
+
+- não captou dado relevante
+```{r httr2}
+# library(httr2)
+trend_now <- httr2::request("https://www.google-analytics.com/j/collect") |>
+  httr2::req_method("POST") |>
+  httr2::req_url_query(
+    v = "1",
+    `_v` = "j101",
+    a = "1298244759",
+    t = "event",
+    `_s` = "2",
+    dl = "https://trends.google.com/trending?geo=807&hl=en-US",
+    dr = "https://t.co/",
+    ul = "pt-br",
+    de = "UTF-8",
+    dt = "Trending Now - Google Trends",
+    sd = "24-bit",
+    sr = "2160x1440",
+    vp = "2156x1277",
+    je = "0"
+    ec = "trending_toolbar",
+    ea = "click",
+    el = "open-export-menu",
+    `_u` = "SACAAUABAAAAACAAI~",
+    jid = "1533771769",
+    gjid = "292007247",
+    cid = "1028506504.1736394369",
+    tid = "UA-4401283",
+    `_gid` = "1052267742.1738205382",
+    `_r` = "1",
+    gtm = "457e51u0za200zb899589902",
+    gcd = "13l3l3l3l1l1",
+    dma = "0",
+    tag_exp = "102067808~102081485~102123608~102482432~102528644~102539968~102546754",
+    jsscut = "1",
+    z = "1121981570"
+  ) |>
+  httr2::req_headers(
+    `User-Agent` = "Mozilla/5.0 (X11; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0",
+    Accept = "*/*",
+    `Accept-Language` = "pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3",
+    `Accept-Encoding` = "gzip, deflate, br, zstd",
+    Referer = "https://trends.google.com/",
+    `Content-Length` = "0",
+    Origin = "https://trends.google.com",
+    `Alt-Used` = "www.google-analytics.com",
+    Connection = "keep-alive",
+    `Sec-Fetch-Dest` = "empty",
+    `Sec-Fetch-Mode` = "cors",
+    `Sec-Fetch-Site` = "cross-site"
+  ) |>
+  httr2::req_perform()
+```
+```{r}
+trend_now$head
+trend_now$body
+trend_now$request
+
+```
+```{r}
+# Busca por Capuccino por tópico:
+"https://trends.google.com/trends/explore?geo=BR&q=%2Fm%2F09702&hl=pt-BR"  |> urltools::url_decode()
+```
+
+
+
+
+

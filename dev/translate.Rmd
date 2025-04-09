@@ -1,0 +1,45 @@
+
+
+
+```{r }
+#' To use with rnaturalrearth
+#'
+#' @export
+countries_subs <- tibble::tribble(
+  ~gtrends, ~rnaturalearth,
+  "Bahamas", "The Bahamas",
+  "Bosnia \\& Herzegovina", "Bosnia and Herzegovina",
+  "China", "People's Republic of China",
+  "Czechia", "Czech Republic",
+  # "Cocos Islands","Cocos (Keeling) Islands",
+  # "Cocos \\(Keeling\\) Islands", "Cocos Islands",
+  "Congo - Kinshasa", "Democratic Republic of the Congo",
+  "Congo - Brazzaville", "Republic of Congo",
+  "Congo . Brazzaville", "Republic of Congo",
+  "Côte d’Ivoire", "Ivory Coast",
+  # "São Tomé \\& Príncipe", "Sao Tome and Principe",
+  # "St. Pierre \\& Miquelon", "Saint Pierre and Miquelon",
+  # "São Tomé \\& Príncipe", "Sao Tome and Principe",
+  # "Turks \\& Caicos Islands", "Turks and Caicos Islands",
+  # "United Kingdom", "UK",
+  # "Wallis & Futuna", "Wallis and Futuna"
+  "Gambia", "The Gambia",
+  "Myanmar (Burma)", "Myanmar",
+  "Timor-Leste", "East Timor",
+  "Trinidad & Tobago", "Trinidad and Tobago",
+  "United States", "United States of America"
+)
+
+save(countries_subs, file="data/countries.RData")
+```
+```{r}
+list.files()
+getwd()
+
+normalize_countries <- function(DF) {
+  dplyr::mutate(location = stringr::str_replace_all(location, 
+    tibble::deframe(countries_subs ))) 
+}
+
+```
+

@@ -1,0 +1,245 @@
+autocomplete, Buscas por categoria de "capuccino"
+
+Busca exata:
+https://trends.google.com/trends/explore?geo=BR&q=capuccino&hl=pt-BR
+
+Busca por Capuccino por tópico:
+
+```{r url decode}
+"https://trends.google.com/trends/explore?geo=BR&q=%2Fm%2F09702&hl=pt-BR" |> urltools::url_decode()
+```
+```{r curl}
+"curl 'https://trends.google.com/trends/api/autocomplete/capuccino?hl=pt-BR&tz=180' --compressed -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0' -H 'Accept: application/json, text/plain, */*' -H 'Accept-Language: pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3' -H 'Accept-Encoding: gzip, deflate, br, zstd' -H 'Connection: keep-alive' -H 'Referer: https://trends.google.com/trends/explore?geo=BR&q=capuccino&hl=pt-BR' -H 'Cookie: __utma=10102256.1028506504.1736394369.1738293692.1738420893.4; __utmz=10102256.1738420893.4.3.utmcsr=trends.google.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmc=10102256; __utmb=10102256.5.10.1738420893; __utmt=1; NID=521=K0sk8Pc2mq1RTjZ-DDXEogIN1szso401rI2N5isc3hhzJigPe04ODrH_g4AeEV2SnmHZnBl6wPf6zrQdUVGbPhXR_KH9000WPvQFis8lnpdVf00MFLQMkvhkNO3bhFOaC1DCcDDnJeey_IHJ8rSLQgxF7qwzKXUUdH69Ft7thsZy4QPsLzajLG92ldb1mNWW34LaEJgjx2KVlcwceFXz_E3ZqEMHo-L89EwybQ0dmeAQZGcTlNTOqHg-Au7IjqTS9-3tcxzGtin_DS4QTWcDfK1vvyUQsOAF; ANID=AHWqTUmb8DecP24JHFQA8YZTTPmd9XzQKhN3ckyGKuzXWi_zIJwu1HOIy44Ox8f6; AEC=AZ6Zc-XAwSvRjIIXmBH0ATffzbUkU6KJV77q_CG3fTilkYooY4YUKS4ihw; _ga=GA1.3.1028506504.1736394369; _ga_VWZPXDNJJB=GS1.1.1738419170.14.1.1738421828.0.0.0; _gid=GA1.3.1052267742.1738205382; OTZ=7931690_68_64_73560_68_416340; _gat_gtag_UA_4401283=1' -H 'Sec-Fetch-Dest: empty' -H 'Sec-Fetch-Mode: cors' -H 'Sec-Fetch-Site: same-origin' -H 'TE: trailers'"
+```
+```{r}
+# library(httr2)
+
+httr2::request("https://trends.google.com/trends/api/autocomplete/Capuccino") |>
+  httr2::req_url_query(
+    hl = "pt-BR",
+    tz = "180"
+  ) |>
+  httr2::req_headers(
+    `User-Agent` = "Mozilla/5.0 (X11; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0",
+    Accept = "application/json, text/plain, */*",
+    `Accept-Language` = "pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3",
+    `Accept-Encoding` = "gzip, deflate, br, zstd",
+    Connection = "keep-alive",
+    Referer = "https://trends.google.com/trends/explore?geo=BR&q=capuccino&hl=pt-BR",
+    Cookie = "__utma=10102256.1028506504.1736394369.1738293692.1738420893.4; __utmz=10102256.1738420893.4.3.utmcsr=trends.google.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmc=10102256; __utmb=10102256.5.10.1738420893; __utmt=1; NID=521=K0sk8Pc2mq1RTjZ-DDXEogIN1szso401rI2N5isc3hhzJigPe04ODrH_g4AeEV2SnmHZnBl6wPf6zrQdUVGbPhXR_KH9000WPvQFis8lnpdVf00MFLQMkvhkNO3bhFOaC1DCcDDnJeey_IHJ8rSLQgxF7qwzKXUUdH69Ft7thsZy4QPsLzajLG92ldb1mNWW34LaEJgjx2KVlcwceFXz_E3ZqEMHo-L89EwybQ0dmeAQZGcTlNTOqHg-Au7IjqTS9-3tcxzGtin_DS4QTWcDfK1vvyUQsOAF; ANID=AHWqTUmb8DecP24JHFQA8YZTTPmd9XzQKhN3ckyGKuzXWi_zIJwu1HOIy44Ox8f6; AEC=AZ6Zc-XAwSvRjIIXmBH0ATffzbUkU6KJV77q_CG3fTilkYooY4YUKS4ihw; _ga=GA1.3.1028506504.1736394369; _ga_VWZPXDNJJB=GS1.1.1738419170.14.1.1738421828.0.0.0; _gid=GA1.3.1052267742.1738205382; OTZ=7931690_68_64_73560_68_416340",
+    `Sec-Fetch-Dest` = "empty",
+    `Sec-Fetch-Mode` = "cors",
+    `Sec-Fetch-Site` = "same-origin"
+  ) |>
+  httr2::req_perform()
+```
+```{r autocomplete}
+topic <- c("Capuccino", "Fernando Haddad")[2]
+URL <- paste0("https://trends.google.com/trends/api/autocomplete/", topic, "?hl=pt-BR&tz=180" ) |> urltools::url_encode() 
+# URL <- c("https://trends.google.com/trends/api/autocomplete/Fernando%20Haddad?hl=pt-BR&tz=180")
+URL <- paste0("https://trends.google.com/trends/api/autocomplete/", topic, "?hl=pt-BR&tz=180" ) |> gsub(" ", "%20", x=_) 
+
+response <- httr2::request(URL) |> httr2::req_perform()
+# response$head
+json_file <- response$body |> rawToChar() |> strsplit("\n") |> unlist()  
+json_file[2] |> jsonlite::fromJSON()
+```
+```{r fun autocomplete}
+autocomplete <- function(term, lang = "pt-BR", tz = 180) {
+  # term <- c("Capuccino", "Fernando Haddad")[2]
+    
+  URL <- paste0("https://trends.google.com/trends/api/autocomplete/", 
+    term, "?hl=", lang, "&tz=", tz) |> 
+    utils::URLencode()
+    # gsub(" ", "%20", x=_) 
+    # message(URL )
+  response <- httr2::request(URL) |> httr2::req_perform()
+    # message(response$status )
+  json_file <- response$body |> rawToChar() |> strsplit("\n") |> unlist()  
+  json  <- json_file[2] |> jsonlite::fromJSON()
+  json$default$topics |> tibble::as_tibble() |> 
+    dplyr::select(type, title, mid)
+}
+
+
+c("Capuccino", "Haddad")[2]  |> autocomplete()
+
+```
+
+## Search using autocomplete categories
+
+```{r}
+library(httr2)
+
+request("https://trends.google.com/trends/api/widgetdata/multiline?hl=pt-BR&tz=180&req=%7B%22time%22:%222024-02-01+2025-02-01%22,%22resolution%22:%22WEEK%22,%22locale%22:%22pt-BR%22,%22comparisonItem%22:%5B%7B%22geo%22:%7B%22country%22:%22BR%22%7D,%22complexKeywordsRestriction%22:%7B%22keyword%22:%5B%7B%22type%22:%22BROAD%22,%22value%22:%22capuccino%22%7D%5D%7D%7D,%7B%22geo%22:%7B%22country%22:%22BR%22%7D,%22complexKeywordsRestriction%22:%7B%22keyword%22:%5B%7B%22type%22:%22ENTITY%22,%22value%22:%22%2Fm%2F0ch5yn7%22%7D%5D%7D%7D%5D,%22requestOptions%22:%7B%22property%22:%22%22,%22backend%22:%22IZG%22,%22category%22:0%7D,%22userConfig%22:%7B%22userType%22:%22USER_TYPE_LEGIT_USER%22%7D%7D&token=APP6_UEAAAAAZ5-cvbuNXjRinAfLC6elCw85SO3Fuq0n&tz=180") |>
+  req_headers(
+    `User-Agent` = "Mozilla/5.0 (X11; Linux x86_64; rv:134.0) Gecko/20100101 Firefox/134.0",
+    Accept = "application/json, text/plain, */*",
+    `Accept-Language` = "pt-BR,pt;q=0.8,en-US;q=0.5,en;q=0.3",
+    `Accept-Encoding` = "gzip, deflate, br, zstd",
+    Connection = "keep-alive",
+    Referer = "https://trends.google.com/trends/explore?geo=BR&q=capuccino,%2Fm%2F0ch5yn7&hl=pt-BR",
+    Cookie = "__utma=10102256.1028506504.1736394369.1738420893.1738420893.5; __utmz=10102256.1738420893.4.3.utmcsr=trends.google.com|utmccn=(referral)|utmcmd=referral|utmcct=/; __utmc=10102256; __utmd=1; __utmt=1; __utmb=10102256.1.10.1738420893; NID=521=K0sk8Pc2mq1RTjZ-DDXEogIN1szso401rI2N5isc3hhzJigPe04ODrH_g4AeEV2SnmHZnBl6wPf6zrQdUVGbPhXR_KH9000WPvQFis8lnpdVf00MFLQMkvhkNO3bhFOaC1DCcDDnJeey_IHJ8rSLQgxF7qwzKXUUdH69Ft7thsZy4QPsLzajLG92ldb1mNWW34LaEJgjx2KVlcwceFXz_E3ZqEMHo-L89EwybQ0dmeAQZGcTlNTOqHg-Au7IjqTS9-3tcxzGtin_DS4QTWcDfK1vvyUQsOAF; ANID=AHWqTUmb8DecP24JHFQA8YZTTPmd9XzQKhN3ckyGKuzXWi_zIJwu1HOIy44Ox8f6; AEC=AZ6Zc-XAwSvRjIIXmBH0ATffzbUkU6KJV77q_CG3fTilkYooY4YUKS4ihw; _ga=GA1.3.1028506504.1736394369; _ga_VWZPXDNJJB=GS1.1.1738427187.15.1.1738427187.0.0.0; _gid=GA1.3.1052267742.1738205382; OTZ=7931690_68_64_73560_68_416340; _gat_gtag_UA_4401283=1",
+    `Sec-Fetch-Dest` = "empty",
+    `Sec-Fetch-Mode` = "cors",
+    `Sec-Fetch-Site` = "same-origin",
+    TE = "trailers"
+  ) |>
+  req_perform()
+```
+
+```{r URLS original e refeita}
+# url funcionando
+url_original <-"https://trends.google.com/trends/api/widgetdata/multiline?hl=pt-BR&tz=180&req=%7B%22time%22:%222024-02-01+2025-02-01%22,%22resolution%22:%22WEEK%22,%22locale%22:%22pt-BR%22,%22comparisonItem%22:%5B%7B%22geo%22:%7B%22country%22:%22BR%22%7D,%22complexKeywordsRestriction%22:%7B%22keyword%22:%5B%7B%22type%22:%22BROAD%22,%22value%22:%22capuccino%22%7D%5D%7D%7D,%7B%22geo%22:%7B%22country%22:%22BR%22%7D,%22complexKeywordsRestriction%22:%7B%22keyword%22:%5B%7B%22type%22:%22ENTITY%22,%22value%22:%22%2Fm%2F0ch5yn7%22%7D%5D%7D%7D%5D,%22requestOptions%22:%7B%22property%22:%22%22,%22backend%22:%22IZG%22,%22category%22:0%7D,%22userConfig%22:%7B%22userType%22:%22USER_TYPE_LEGIT_USER%22%7D%7D&token=APP6_UEAAAAAZ5-cvbuNXjRinAfLC6elCw85SO3Fuq0n&tz=180" 
+
+url_original |> urltools::url_decode()
+
+'https://trends.google.com/trends/api/widgetdata/multiline?hl=pt-BR&tz =180&req={\"time\":\"2024-02-01 2025-02-01\",\"resolution\":\"WEEK\",\"loc ale\":\"pt-BR\",\"comparisonItem\":[{\"geo\":{\"country\":\"BR\"},\"comple xKeywordsRestriction\":{\"keyword\":[{\"type\":\"BROAD\",\"value\":\"capuc cino\"}]}},{\"geo\":{\"country\":\"BR\"},\"complexKeywordsRestriction\":{\ "keyword\":[{\"type\":\"ENTITY\",\"value\":\"/m/0ch5yn7\"}]}}],\"requestOptions\":{\"property\":\"\",\"backend\":\"IZG\",\"category\":0},\"userConfi g\":{\"userType\":\"USER_TYPE_LEGIT_USER\"}}&token=APP6_UEAAAAAZ5-cvbuNXjR inAfLC6elCw85SO3Fuq0n&tz=180' |> 
+  # utils::URLencode()
+  urltools::url_encode()
+
+url_decoded <- 'https://trends.google.com/trends/api/widgetdata/multiline?hl=pt-BR&tz=180&req={"time":"2024-02-01+2025-02-01","resolution":"WEEK","locale":"pt-BR","comparisonItem":[{"geo":{"country":"BR"},"complexKeywordsRestriction":{"keyword":[{"type":"BROAD","value":"capuccino"}]}},{"geo":{"country":"BR"},"complexKeywordsRestriction":{"keyword":[{"type":"ENTITY","value":"/m/0ch5yn7"}]}}],"requestOptions":{"property":"","backend":"IZG","category":0},"userConfig":{"userType":"USER_TYPE_LEGIT_USER"}}&token=APP6_UEAAAAAZ5-cvbuNXjRinAfLC6elCw85SO3Fuq0n&tz=180'
+
+utils::URLencode(url_decoded )
+
+Reduce(setdiff, strsplit(c(url_original, url_decoded ), split = ""))
+Reduce(setdiff, strsplit(c(url_original, urltools::url_encode(url_decoded )), split = ""))
+
+(urltools::url_encode(url_original) == urltools::url_encode(url_decoded))
+Reduce(setdiff, strsplit(c(urltools::url_encode(url_original), urltools::url_encode(url_decoded)), split = ""))
+```
+quebrando a requisição 
+```{r variaveis}
+# Define variables
+hl <- "pt-BR"  # Language
+tz <- 180      # Timezone offset
+start_date <- "2024-02-01"
+end_date <- "2025-02-01"
+# search_date <- "now 1-d"
+search_date <-"today+5-y"
+resolution <- "WEEK"
+locale <- "pt-BR"
+geo <- "BR"    # Country code
+keyword1 <- "cappuccino"
+keyword2 <- "/m/0ch5yn7"
+token <- "APP6_UEAAAAAZ5-cvbuNXjRinAfLC6elCw85SO3Fuq0n"
+```
+```{r}
+# Load the jsonlite package
+# library(jsonlite)
+
+# Construct the JSON request body
+
+req_body <- list(
+  # time = paste(c(start_date, end_date), collapse = "+"),
+  time = paste(start_date, end_date),
+  resolution = resolution,
+  locale = locale,
+  comparisonItem = list(
+    # key 1
+    list(
+      geo = list(country = geo),
+      complexKeywordsRestriction = list(
+        keyword = list(
+          list(type = "BROAD", value = keyword1)
+        )
+      )
+    ),
+    # key 2
+    list(
+      geo = list(country = geo),
+      complexKeywordsRestriction = list(
+        keyword = list(
+          list(type = "ENTITY", value = keyword2)
+        )
+      )
+    )
+  ),
+  requestOptions = list(
+    property = "",
+    backend = "IZG",
+    category = 0
+  ),
+  userConfig = list(
+    userType = "USER_TYPE_LEGIT_USER"
+  )
+)
+
+# Convert the list to a JSON string
+req_json <- jsonlite::toJSON(req_body, auto_unbox = TRUE)
+```
+```{r paste URL}
+# Construct the URL
+url <- paste0(
+  "https://trends.google.com/trends/api/widgetdata/multiline?",
+  "hl=", hl,
+  "&tz=", tz,
+  # "&req=", req_json,  # URL-encode the JSON string
+  "&req=", utils::URLencode(req_json, reserved = TRUE),  # URL-encode the JSON string
+  "&token=", token,
+  "&tz=", tz
+)
+
+
+Reduce(setdiff, strsplit(c(url_original, urltools::url_encode(url)), split = ""))
+c(url_original, url) #|> stringdist::stringdist()
+
+```
+Make the HTTP Request
+```{r HTTP Request}
+# library(httr2)
+
+# Send a GET request to the URL
+response <- 
+    # url |> 
+    url_original |> 
+  # utils::URLencode() |> 
+  # urltools::url_encode() |> 
+  httr2::request() |> httr2::req_perform()
+
+# Check if the request was successful
+if (httr2::resp_is_error(response)) {
+  stop("Failed to retrieve data: ", httr2::resp_status(response))
+}
+
+# Extract and parse the JSON content
+json_content <- httr2::resp_body_string(response)
+parsed_data <- fromJSON(json_content)
+
+parsed_data
+```
+
+versão URL simples
+```{r}
+"https://trends.google.com/trends/explore?q=%2Fg%2F11mw79c0x9&date=now%201-d&geo=BR&hl=pt-BR"  |> URLdecode()
+"https://trends.google.com/trends/explore?q=/g/11mw79c0x9&date=now 1-d&geo=BR&hl=pt-BR"
+f("https://trends.google.com/trends/explore?q={category}&date={date}&geo={geo}&hl={hl}")
+
+cook <- httr::GET("https://trends.google.com/trends/explore?", query = list(q = keyword2))
+cook 
+httr::cookies(cook)
+cookie <- httr::cookies(cook)$value
+
+sto::f("https://trends.google.com/trends/explore?q={keyword2}&date={search_date }&hl={hl}")  |> URLencode() |> 
+  httr2::request() |> 
+  httr2::req_auth_bearer_token(cookie) |> 
+  httr2::req_perform()
+```
+
+## package "racorreia/gkgraphR"
+```{r }
+pak::pkg_install("racorreia/gkgraphR")
+library(gkgraphR)
+```
+
+
+
+
+
+
+
+
+
+
+
+

@@ -6,16 +6,16 @@
 #' @param DF dataframe
 #'
 #' @export
-g_bar <- function(DF) {
-
+g_bar <- function(DF, alpha = 0.5) {
   DF |>
-  # dplyr::mutate(year = lubridate::year(date) |> as.character()) |>
-  # tidyr::pivot_wider(names_from = "keyword", values_from = "hits") |>
+    # dplyr::mutate(year = lubridate::year(date) |> as.character()) |>
+    # tidyr::pivot_wider(names_from = "keyword", values_from = "hits") |>
     # ggplot2::ggplot(aes(x = date, y = hits, fill = year)) +
-    ggplot2::ggplot(aes(x = date, y = hits)) +
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits, color = color, alpha = alpha)) +
     ggplot2::geom_col() +
     # geom_text(aes(label = Wielki.Reset), vjust = -0.5, size = 3) +
-    ggplot2::labs(x = "", y = "", size = "", fill = "Year", title = 'Google Trends data') +
+    # ggplot2::labs(x = "", y = "", size = "", fill = "Year", title = 'Google Trends data') +
+    ggplot2::labs(x = "date", y = "hits", size = "", title = "Google Trends data") +
     ggplot2::theme(
       legend.key = element_blank(),
       axis.text.x = element_text(colour = "black", size = 10, face = "bold", angle = 90, vjust = 0.3, hjust = 1),
@@ -45,21 +45,24 @@ g_bar <- function(DF) {
 #' @export
 v_line <- function(x_data, color = "red", alpha = 0.9,
                    lab_txt = "", angle_txt = 0, size = 8,
-                   alpha_txt = 0.7, 
+                   alpha_txt = 0.7,
                    y_dist = 40, x_dist = 20,
                    add_line = FALSE,
-                   linetype = c("dotted", "dashed")[1]
-                   ){
-    list(
-        ggplot2::annotate("text",
+                   linetype = c("dotted", "dashed")[1]) {
+  list(
+    ggplot2::annotate("text",
       x = (as.Date(x_data) + x_dist), y = y_dist,
-      label = lab_txt, angle = angle_txt, size = size, color = color, alpha = alpha_txt),
-        if (add_line ) 
-           ggplot2::geom_segment(x = as.Date(x_data), aes(
-                y = 0, yend = 100, alpha = 0.9), color = color, 
-                linetype = linetype)
+      label = lab_txt, angle = angle_txt, size = size, color = color, alpha = alpha_txt
+    ),
+    if (add_line) {
+      ggplot2::geom_segment(
+        x = as.Date(x_data), ggplot2::aes(
+          y = 0, yend = 100, alpha = 0.9
+        ), color = color,
+        linetype = linetype
+      )
+    }
   )
-
 }
 # v_line <- function(ggp, x_data, color = "red", alpha = 0.9,
 #                    linetype = c("dotted", "dashed")[1],
@@ -87,37 +90,36 @@ v_line <- function(x_data, color = "red", alpha = 0.9,
 #' generate date sequence to use with geom_rect
 #'
 #' @description
-#' generate date sequence to use with geom_rect
+#' generate date sequence to use with geom_rect or geom_bg_dates().
 #'
 #'
 #' @export
 #'
-date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey", 
+date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
                      date_col = "date", first_date = NA, last_date = NA) {
-
-  if( 
-  any(class(DF) %in% c("tbl_df","tbl", "data.frame"))
-  ){ 
+  if (
+    any(class(DF) %in% c("tbl_df", "tbl", "data.frame"))
+  ) {
     # Define the start and end dates
     date_vec <- DF[date_col] |> unlist()
-    start_date <-  min(date_vec)
+    start_date <- min(date_vec, na.rm = TRUE)
     start_date <- paste(format(as.Date(start_date), "%Y-01"), "-01", sep = "")
-    last_date <- max(date_vec)
-    }
- 
+    last_date <- max(date_vec, na.rm = TRUE)
+  }
 
-# Generate a sequence of dates with all first days of months between the start and end months
-# date_sequence <- seq(from = start_month, to = end_month, by = seq_by)
-# date_sequence <- seq(from = start_date, to = last_date, by = seq_by)
-date_sequence <- seq(from = as.Date(start_date), to = as.Date(last_date), by = seq_by)
+
+  # Generate a sequence of dates with all first days of months between the start and end months
+  # date_sequence <- seq(from = start_month, to = end_month, by = seq_by)
+  # date_sequence <- seq(from = start_date, to = last_date, by = seq_by)
+  date_sequence <- seq(from = as.Date(start_date), to = as.Date(last_date), by = seq_by)
 
   df <- data.frame(date_sequence) |> dplyr::mutate(id = row_number(), is_pair = (id %% 2 == 0))
   pair_seq <- df |>
     dplyr::filter(is_pair) |>
-    pull(date_sequence)
+    dplyr::pull(date_sequence)
   odd_seq <- df |>
     dplyr::filter(!is_pair) |>
-    pull(date_sequence)
+    dplyr::pull(date_sequence)
 
   n_items <- min(length(pair_seq), length(odd_seq))
 
@@ -134,7 +136,7 @@ date_sequence <- seq(from = as.Date(start_date), to = as.Date(last_date), by = s
 
 # date_seq("2024-02-10", "2024-12-03", seq_by = "month")
 
-#'return the peaks of dataframe generated with tidy_interest_over_time
+#' return the peaks of dataframe generated with tidy_interest_over_time
 #'
 #' @export
 #'
@@ -142,11 +144,12 @@ date_sequence <- seq(from = as.Date(start_date), to = as.Date(last_date), by = s
 #' peak(pix_IOTime)
 #' peak(pix_IOTime, 1)
 peak <- function(DF, idx = NA) {
-  DF <- DF |> dplyr::arrange(- hits)
-  if(is.na(idx)){
-      DF
-  } else{
-    slice(DF, idx) |> pull(date)
+  DF <- DF |> dplyr::arrange(-hits)
+
+  if (is.na(idx)) {
+    DF
+  } else {
+    dplyr::slice(DF, idx) |> dplyr::pull(date)
   }
 }
 
@@ -155,18 +158,18 @@ peak <- function(DF, idx = NA) {
 #'
 #' @description
 #' generate geom_rect to use with ggplot2
-#' 
+#'
 #' @param date_df dataframe generated with date_seq()
 #' @param alpha transparency
 #'
 #' @export
-geom_bg_dates <- function(date_df, alpha = 0.15) {
+geom_bg_dates <- function(date_df, alpha = 0.15, fill = "lightgrey") {
   ggplot2::geom_rect(
-    data = date_df, aes(
+    data = date_df, ggplot2::aes(
       xmin = xmin, xmax = xmax,
       ymin = ymin, ymax = ymax, fill = fill
     ),
-    alpha = alpha, inherit.aes = FALSE
-  ) 
+    alpha = alpha, inherit.aes = FALSE,
+    show.legend = FALSE
+  )
 }
-

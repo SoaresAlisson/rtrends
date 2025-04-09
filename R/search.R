@@ -1,87 +1,6 @@
 # library(gtrendsR)
 
-#' prepare dataframe interest_over_time
-#'
-#' @description
-#' transform list$interest_over_time into tibble, with appropriate data types.
-#'
-#' @export
-interest_over_time <- function(search_list, less_one = NA) {
-  # less_one <- "d1"
-  # less_one <- NA
-
-  search_list$interest_over_time |>
-    dplyr::mutate(
-      hits = gsub("<1", less_one, hits),
-      hits = as.numeric(hits),
-      date = as.Date(date)
-    ) |>
-    tibble::as_tibble()
-}
-
-#' prepare dataframe interest_by_region
-#'
-#' @description
-#' transform list$interest_by_region into tibble, with appropriate data types
-#'
-#' @export
-#' @param search_list the search list from search_trend
-#' @param clean clean the location names, erasing "State of"
-#'
-interest_by_region <- function(search_list, clean = F) {
-  DF <- search_list$interest_by_region |> 
-    dplyr::mutate(hits = as.numeric(hits)) |> 
-    tibble::as_tibble()
-
-  if (clean){
-    DF|> dplyr::mutate(location = gsub("State of", "", location) |> trimws() )
-  } else {
-    DF
-  }
- }
-
-
-#' prepare dataframe interest_by_city
-#' 
-#' @export
-interest_by_city <- function(search_list) {
-  DF <- search_list$interest_by_city  |> 
-    dplyr::mutate(hits = as.numeric(hits)) |> 
-    tibble::as_tibble() |>
-    dplyr::arrange(-hits)
-
-  DF
- }
-
-
-#' prepare dataframe interest_by_city
-#' 
-#' @export
-interest_by_country <- function(search_list) {
-  DF <- search_list$interest_by_country |> 
-    dplyr::mutate(hits = as.numeric(hits)) |> 
-    tibble::as_tibble() |>
-    dplyr::arrange(-hits)
-
-  DF
- }
-
-
-#' prepare dataframe interest_by_dma
-#' 
-#' @export
-interest_by_dma <- function(search_list) {
-  search_list$interest_by_dma |>
-    dplyr::mutate(hits = as.numeric(hits)) |> 
-    tibble::as_tibble() |>
-    dplyr::arrange(-hits)
-}
-
 # missing: 
-# $interest_by_country
-# $interest_by_dma
-# $related_topics
-# $related_queries
 
 #' search for trends in Google
 #'
@@ -108,12 +27,163 @@ search_trend <- function(...) {
     # tz = 0,
     # onlyInterest = FALSE
   )
-  interest_over_time(g_trend)
+  # interest_over_time(g_trend)
+  gtrend
   # g_trend$interest_over_time |>
   #   dplyr::mutate(
   #     hits = gsub("<1", less_one, hits),
   #     hits = as.numeric(hits),
   #     date = as.Date(date)
   #   ) |> tibble::as_tibble()
+}
+
+stop_msg <- function(item_name){
+  stop(paste0('The requested item "',item_name  ,'" do not contain any data'))
+}
+
+#' prepare dataframe interest_over_time
+#'
+#' @description
+#' transform list$interest_over_time into tibble, with appropriate data types.
+#'
+#' @export
+interest_over_time <- function(search_list, less_one = NA) {
+  # less_one <- "d1"
+  # less_one <- NA
+  item_name = "interest_over_time"
+
+ if(! is.null( search_list[[item_name ]] ) ){ 
+    search_list[[item_name]] |>
+      dplyr::mutate(
+        hits = gsub("<1", less_one, hits),
+        hits = as.numeric(hits),
+        date = as.Date(date)
+      ) |>
+      tibble::as_tibble() |>
+      dplyr::arrange(-hits)
+} else {
+    stop_msg(item_name)
+  }
+}
+
+#' prepare dataframe interest_by_region
+#'
+#' @description
+#' transform list$interest_by_region into tibble, with appropriate data types
+#'
+#' @export
+#' @param search_list the search list from search_trend
+#' @param clean clean the location names, erasing "State of"
+#'
+interest_by_region <- function(search_list, clean = F) {
+
+  item_name = "interest_by_region"
+
+  if(! is.null( search_list[[item_name]] ) ){
+    DF <- search_list[[item_name]]  |> 
+      dplyr::mutate(hits = as.numeric(hits)) |> 
+      tibble::as_tibble() |>
+      dplyr::arrange(-hits)
+  } else {
+    stop_msg(item_name)
+  }
+
+  if (clean){
+    DF |> dplyr::mutate(location = gsub("State of", "", location) |> trimws() )
+  } else {
+    DF
+  }
+ }
+
+
+#' prepare dataframe interest_by_city
+#' 
+#' @export
+interest_by_city <- function(search_list) {
+
+  item_name = "interest_by_city"
+
+  if(! is.null( search_list[[item_name ]] ) ){
+    search_list[[item_name]]  |> 
+      dplyr::mutate(hits = as.numeric(hits)) |> 
+      tibble::as_tibble() |>
+      dplyr::arrange(-hits)
+  } else {
+    stop_msg(item_name)
+  } 
+ }
+
+
+#' interest_by_country in tidyformat
+#'
+#' @description prepare dataframe interest_by_country
+#' 
+#' @export
+interest_by_country <- function(search_list) {
+
+  item_name = "interest_by_country"
+
+  if(! is.null( search_list[[item_name ]] ) ){
+    search_list[[item_name]] |> 
+      dplyr::mutate(hits = as.numeric(hits)) |> 
+      tibble::as_tibble() |>
+      dplyr::arrange(-hits)
+  } else {
+      stop_msg(item_name)
+  }
+}
+
+
+#' prepare dataframe interest_by_dma
+#' 
+#' @export
+interest_by_dma <- function(search_list) {
+
+  item_name = "interest_by_dma"
+
+  if(! is.null( search_list[[item_name]] ) ){
+    search_list[[item_name]] |>
+      dplyr::mutate(hits = as.numeric(hits)) |> 
+      tibble::as_tibble() |>
+      dplyr::arrange(-hits)
+  } else {
+      stop_msg(item_name)
+  }
+
+}
+
+#' related topics
+#'
+#' @description
+#' extract related topics from list object from search_trend()
+#'
+#' @export
+related_topics <- function(search_list) {
+
+  item_name = "related_topics"
+
+  if(! is.null( search_list[[item_name]] ) ){
+    search_list[[item_name]] |> tibble::as_tibble()
+  } else {
+      stop_msg(item_name)
+  }
+}
+
+
+#' related queries 
+#'
+#' @description
+#' extract related topics from list object from search_trend()
+#'
+#' @export
+related_queries <- function(search_list) {
+
+  item_name = "related_queries"
+
+  if(! is.null( search_list[[item_name]] ) ){
+    search_list[[item_name]] |> tibble::as_tibble()
+  } else {
+      stop_msg(item_name)
+  }
 }
 

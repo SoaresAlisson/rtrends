@@ -4,7 +4,12 @@
 \alias{geom_bg_dates}
 \title{geom to color background by date}
 \usage{
-geom_bg_dates(date_df, alpha = 0.15)
+geom_bg_dates(date_df, alpha = 0.15, fill = "lightgrey")
+}
+\arguments{
+\item{date_df}{dataframe generated with date_seq()}
+
+\item{alpha}{transparency}
 }
 \description{
 generate geom_rect to use with ggplot2
