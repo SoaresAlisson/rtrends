@@ -52,7 +52,8 @@ interest_over_time <- function(search_list, less_one = NA) {
   # less_one <- NA
   item_name = "interest_over_time"
 
- if(! is.null( search_list[[item_name ]] ) ){ 
+  if(! is_item_empty(search_list, item_name) ) {
+ # if(! is.null( search_list[[item_name ]] ) ){ 
     search_list[[item_name]] |>
       dplyr::mutate(
         hits = gsub("<1", less_one, hits),
@@ -79,7 +80,8 @@ interest_by_region <- function(search_list, clean = F) {
 
   item_name = "interest_by_region"
 
-  if(! is.null( search_list[[item_name]] ) ){
+  # if(! is.null( search_list[[item_name]] ) ){
+  if(! is_item_empty( search_list, item_name ) ){
     DF <- search_list[[item_name]]  |> 
       dplyr::mutate(hits = as.numeric(hits)) |> 
       tibble::as_tibble() |>
@@ -103,7 +105,8 @@ interest_by_city <- function(search_list) {
 
   item_name = "interest_by_city"
 
-  if(! is.null( search_list[[item_name ]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+  # if(! is.null( search_list[[item_name ]] ) ){
     search_list[[item_name]]  |> 
       dplyr::mutate(hits = as.numeric(hits)) |> 
       tibble::as_tibble() |>
@@ -123,7 +126,8 @@ interest_by_country <- function(search_list) {
 
   item_name = "interest_by_country"
 
-  if(! is.null( search_list[[item_name ]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+  # if(! is.null( search_list[[item_name ]] ) ){
     search_list[[item_name]] |> 
       dplyr::mutate(hits = as.numeric(hits)) |> 
       tibble::as_tibble() |>
@@ -141,7 +145,8 @@ interest_by_dma <- function(search_list) {
 
   item_name = "interest_by_dma"
 
-  if(! is.null( search_list[[item_name]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+  # if(! is.null( search_list[[item_name]] ) ){
     search_list[[item_name]] |>
       dplyr::mutate(hits = as.numeric(hits)) |> 
       tibble::as_tibble() |>
@@ -159,13 +164,30 @@ interest_by_dma <- function(search_list) {
 #'
 #' @export
 related_topics <- function(search_list) {
-
+  # search_list <- pix #$related_topics
   item_name = "related_topics"
 
-  if(! is.null( search_list[[item_name]] ) ){
-    search_list[[item_name]] |> tibble::as_tibble()
+  # if(! is.null( search_list[[item_name]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+    item <- search_list[[item_name]]
+
+    is_object_matrix <- any(class(item) %in% "matrix")
+
+    if(is_object_matrix){
+      search_list[[item_name]] |> 
+        tibble::as_tibble() |>
+        dplyr::mutate(
+          geo = as.character(geo),
+          keyword = as.character(keyword),
+          category = as.character(category),
+        )
+    } else {
+      search_list[[item_name]] |> 
+        tibble::as_tibble() 
+    }
+
   } else {
-      stop_msg(item_name)
+    tidytRend:::stop_msg(item_name)
   }
 }
 
@@ -180,7 +202,8 @@ related_queries <- function(search_list) {
 
   item_name = "related_queries"
 
-  if(! is.null( search_list[[item_name]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+  # if(! is.null( search_list[[item_name]] ) ){
     search_list[[item_name]] |> tibble::as_tibble()
   } else {
       stop_msg(item_name)
