@@ -12,3 +12,6 @@ interest_by_country(search_list)
 \description{
 prepare dataframe interest_by_country
 }
+\examples{
+data_capuccino |> interest_by_country()
+}

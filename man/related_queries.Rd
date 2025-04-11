@@ -9,3 +9,6 @@ related_queries(search_list)
 \description{
 extract related topics from list object from search_trend()
 }
+\examples{
+data_capuccino |> related_queries()
+}

@@ -10,8 +10,10 @@
 #' @export
 #' @import gtrendsR
 #' @examples
+#'\dontrun{
 #' pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 #' pix <- search_trend("PIX", geo = "BR")
+#' }
 search_trend <- function(...) {
   g_trend <- gtrendsR::gtrends(
     # keyword = keywords,
@@ -37,8 +39,11 @@ search_trend <- function(...) {
   #   ) |> tibble::as_tibble()
 }
 
+#' @noRd
 stop_msg <- function(item_name){
-  stop(paste0('The requested item "',item_name  ,'" do not contain any data'))
+  msg <- paste0('The requested item "',item_name  ,'" do not contain any data')
+  # stop(msg)
+  warning(msg)
 }
 
 #' prepare dataframe interest_over_time
@@ -46,7 +51,13 @@ stop_msg <- function(item_name){
 #' @description
 #' transform list$interest_over_time into tibble, with appropriate data types.
 #'
+#' @param search_list the search list from search_trend (or from gtrend)
+#' @param less_one the value to replace "<1". Default is NA
+#'
 #' @export
+#'
+#' @examples
+#' data_capuccino |> interest_over_time()
 interest_over_time <- function(search_list, less_one = NA) {
   # less_one <- "d1"
   # less_one <- NA
@@ -76,6 +87,8 @@ interest_over_time <- function(search_list, less_one = NA) {
 #' @param search_list the search list from search_trend
 #' @param clean clean the location names, erasing "State of"
 #'
+#' @examples
+#' data_capuccino |> interest_by_region()
 interest_by_region <- function(search_list, clean = F) {
 
   item_name = "interest_by_region"
@@ -101,6 +114,8 @@ interest_by_region <- function(search_list, clean = F) {
 #' prepare dataframe interest_by_city
 #' 
 #' @export
+#' @examples
+#' data_capuccino |> interest_by_city()
 interest_by_city <- function(search_list) {
 
   item_name = "interest_by_city"
@@ -122,6 +137,8 @@ interest_by_city <- function(search_list) {
 #' @description prepare dataframe interest_by_country
 #' 
 #' @export
+#' @examples
+#' data_capuccino |> interest_by_country()
 interest_by_country <- function(search_list) {
 
   item_name = "interest_by_country"
@@ -141,6 +158,8 @@ interest_by_country <- function(search_list) {
 #' prepare dataframe interest_by_dma
 #' 
 #' @export
+#' @examples
+#' data_capuccino |> interest_by_dma()
 interest_by_dma <- function(search_list) {
 
   item_name = "interest_by_dma"
@@ -163,6 +182,8 @@ interest_by_dma <- function(search_list) {
 #' extract related topics from list object from search_trend()
 #'
 #' @export
+#' @examples
+#' data_capuccino |> related_topics()
 related_topics <- function(search_list) {
   # search_list <- pix #$related_topics
   item_name = "related_topics"
@@ -187,7 +208,7 @@ related_topics <- function(search_list) {
     }
 
   } else {
-    tidytRend:::stop_msg(item_name)
+    stop_msg(item_name)
   }
 }
 
@@ -198,6 +219,8 @@ related_topics <- function(search_list) {
 #' extract related topics from list object from search_trend()
 #'
 #' @export
+#' @examples
+#' data_capuccino |> related_queries()
 related_queries <- function(search_list) {
 
   item_name = "related_queries"

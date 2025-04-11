@@ -15,8 +15,10 @@ search for trends in Google and get a tibble.
 search for trends in Google and get a tibble.
 }
 \examples{
+\dontrun{
 pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 pix <- search_trend("PIX", geo = "BR")
+}
 pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 pix <- search_trend("PIX", geo = "BR")
 }

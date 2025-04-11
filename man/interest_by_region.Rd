@@ -14,3 +14,6 @@ interest_by_region(search_list, clean = F)
 \description{
 transform list$interest_by_region into tibble, with appropriate data types
 }
+\examples{
+data_capuccino |> interest_by_region()
+}

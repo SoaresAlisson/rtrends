@@ -9,3 +9,6 @@ interest_by_dma(search_list)
 \description{
 prepare dataframe interest_by_dma
 }
+\examples{
+data_capuccino |> interest_by_dma()
+}

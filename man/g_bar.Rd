@@ -4,7 +4,7 @@
 \alias{g_bar}
 \title{plot timeseries barplot}
 \usage{
-g_bar(DF, alpha = 0.5)
+g_bar(DF, color = "purple", alpha = 0.5)
 }
 \arguments{
 \item{DF}{dataframe}

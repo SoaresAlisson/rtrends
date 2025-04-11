@@ -7,10 +7,13 @@
 interest_over_time(search_list, less_one = NA)
 }
 \arguments{
-\item{search_list}{the search list from search_trend}
+\item{search_list}{the search list from search_trend (or from gtrend)}
 
-\item{less_one}{the value to replace "<1"}
+\item{less_one}{the value to replace "<1". Default is NA}
 }
 \description{
-transform list$interest_over_time into tibble, with appropriate data types in columns.
+transform list$interest_over_time into tibble, with appropriate data types.
+}
+\examples{
+data_capuccino |> interest_over_time()
 }

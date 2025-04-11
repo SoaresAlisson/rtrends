@@ -13,10 +13,13 @@ search_category(term, lang = "pt-BR", tz = 180)
 
 \item{tz}{time zone.}
 }
+\value{
+tibble with type, mid (Machine ID) and title
+}
 \description{
 @description
 function to search for the category of the searched term. The results varies
-with the local of the search.
+with the local of the search. It uses the Google Knowledge Graph ID.
 }
 \examples{
 search_category("Capuccino")

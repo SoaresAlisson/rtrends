@@ -9,3 +9,6 @@ interest_by_city(search_list)
 \description{
 prepare dataframe interest_by_city
 }
+\examples{
+data_capuccino |> interest_by_city()
+}

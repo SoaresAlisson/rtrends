@@ -1,9 +1,9 @@
 
 
 
-#' Example Dataset: searches for capuccin
+#' Example Dataset: searches for "capuccin" wordlwide
 #'
-#' A small example dataset for demonstration purposes
+#' A small example dataset for demonstration purposes. searches for "capuccin" wordlwide.
 #'
 #' @format ## A list object with 10 rows and 2 columns:
 #' "interest_over_time"  "interest_by_country" "interest_by_region" [4] "interest_by_dma"     "interest_by_city"    "related_topics"     [7] "related_queries"
