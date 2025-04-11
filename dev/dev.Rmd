@@ -86,6 +86,23 @@ pix |>
     x = "Ano", y = "Valores (0 a 100)") 
 ```
 
+## search capuccin example
+```{r capuccino search save}
+g_trend <- gtrendsR::gtrends("capuccino", #geo = "BR",  
+    time = "today+5-y"  
+  # time = "2020-09-01 2025-01-17"
+)
+
+g_trend <- gtrendsR::gtrends("capuccino", #geo = "BR",  
+     time = "today+5-y"  
+   # time = "2020-09-01 2025-01-17"
+ )
+print(g_trend)
+list.files("./data")
+save(g_trend, file = "./data/data_capuccino.RData")
+
+```
+
 # Dataframe 
 ```{r tempo}
 "now 1-H"; Last hour

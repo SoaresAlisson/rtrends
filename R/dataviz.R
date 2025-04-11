@@ -6,7 +6,7 @@
 #' @param DF dataframe
 #'
 #' @export
-g_bar <- function(DF, alpha = 0.5) {
+g_bar <- function(DF, color = "purple", alpha = 0.5) {
   DF |>
     # dplyr::mutate(year = lubridate::year(date) |> as.character()) |>
     # tidyr::pivot_wider(names_from = "keyword", values_from = "hits") |>
