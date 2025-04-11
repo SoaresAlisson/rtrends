@@ -99,8 +99,10 @@ g_trend <- gtrendsR::gtrends("capuccino", #geo = "BR",
  )
 print(g_trend)
 list.files("./data")
-save(g_trend, file = "./data/data_capuccino.RData")
-
+# save(g_trend, file = "./data/data_capuccino.RData")
+# save(g_trend, file = "./data/data_capuccino.rda")
+data_capuccino <- g_trend
+usethis::use_data(data_capuccino, overwrite = TRUE)
 ```
 
 # Dataframe 

@@ -6,11 +6,13 @@
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of tidytRend is to capture dta from google trends and return it
-in tibble format, ready to use. It relies on
+The package {tidytRend} returns data from user searches in Google and
+YouTube. The goal of tidytRend is to capture data from Google Trends and
+return it in tibble format, ready to use. It relies on
 [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that
-returns all data as pure text. tidyTrend format the integers anda dates
-so is ready to use, in tibble instead of traditional data frame.
+returns all data as pure text and tidytRend does some of the post
+processing. tidyTrend format the integers anda dates so is ready to use,
+in tibble instead of traditional data frame.
 
 ## Installation
 
@@ -20,21 +22,29 @@ least two packages: `pak` or `devtools`. We advise to use pak, but
 devtools also works. You can install the development version of codifyR
 like so:
 
-First, install gtrendsR. We advise to use the development version:
+First, install gtrendsR. We strongly recommend to use the development
+version instead of that from CRAN:
 
 ``` r
+# check if pak is already installed. If note, install it
+if (!require('pak')) install.packages('pak')
+# and then install the desired package
 pak::pkg_install("PMassicotte/gtrendsR")
 ```
 
 ``` r
+# check if pak is already installed. If note, install it
+if (!require('devtools')) install.packages('devtools')
+# and then install the desired package
 devtools::install_github("PMassicotte/gtrendsR")
 ```
 
+Option 1: install using
+[{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
 
-    Option 1: install using [{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
-    ``` r
-    # install.packages("pak")
-    pak::pkg_install("SoaresAlisson/tidytRend")
+``` r
+pak::pkg_install("SoaresAlisson/tidytRend")
+```
 
 Option 2: using
 [devtools](https://devtools.r-lib.org/reference/install.html)
@@ -54,3 +64,8 @@ This is a basic example which shows you how to solve a common problem:
 library(tidytRend)
 ## basic example code
 ```
+
+<!-- Dados do youtube -->
+<!-- Fizeram melhora no sistema de coleta em: -->
+<!-- - 12/05/2022 -->
+<!-- - 10/01/2023 -->

@@ -28,19 +28,24 @@ We will install development versions of the packages, istead of the CRAN version
 To do so, we can use at least two packages: `pak` or  `devtools`. We advise to use pak, but devtools also works.
 You can install the development version of codifyR like so:
 
-First, install gtrendsR. We advise to use the development version:
+First, install gtrendsR. We strongly recommend to use the development version instead of that from CRAN:
 
 ```{r pak grtends, eval =F}
+# check if pak is already installed. If note, install it
+if (!require('pak')) install.packages('pak')
+# and then install the desired package
 pak::pkg_install("PMassicotte/gtrendsR")
 ```
 
 ```{r devtools grtends, eval =F}
+# check if pak is already installed. If note, install it
+if (!require('devtools')) install.packages('devtools')
+# and then install the desired package
 devtools::install_github("PMassicotte/gtrendsR")
 ```
 
 Option 1: install using [{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
 ```r
-# install.packages("pak")
 pak::pkg_install("SoaresAlisson/tidytRend")
 ```
 
@@ -61,8 +66,8 @@ This is a basic example which shows you how to solve a common problem:
 library(tidytRend)
 ## basic example code
 ```
-Dados do youtube
-Fizeram melhora no sistema de coleta em:
-- 12/05/2022
-- 10/01/2023
+<!-- Dados do youtube -->
+<!-- Fizeram melhora no sistema de coleta em: -->
+<!-- - 12/05/2022 -->
+<!-- - 10/01/2023 -->
 
