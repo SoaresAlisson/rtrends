@@ -1,0 +1,87 @@
+```{r graph line}
+data("data_capuccino")
+
+# pix_IOTime <- pix |> interest_over_time()
+pix_IOTime <- data_capuccino |> interest_over_time()
+
+years <- lubridate::year(pix_IOTime$date)
+# max(years)
+# min(years)
+# resolucao_pix <- "2020-10-01" |> as.Date()
+# criacao_pix  <- "2020-11-16" |> as.Date()
+# turno1 <- "2022-10-02" |> as.Date()
+# turno2 <- "2022-10-30" |> as.Date()
+# pico2 <- "2023-01-01" |> as.Date()
+# pico3 <- "2023-07-02" |> as.Date()
+# pico4 <- "2023-06-18" |> as.Date()
+# x_min <- as.Date(c(min(pix_IOTime$date), '2023-01-01', '2025-01-01' ))
+x_min <- as.Date(c("2021-01-01", "2023-01-01", "2025-01-01"))
+color_vec <- rep("lightgray", length(x_min))
+
+# Define periods to highlight
+highlight_periods <- data.frame(
+  # xmin = as.Date(c('2023-03-01', '2023-07-01')),
+  xmin = x_min,
+  # xmax = as.Date(c('2023-05-01', '2023-09-01')),
+  xmax = as.Date(c("2022-01-01", "2024-01-01", max(pix_IOTime$date))),
+  ymin = 0,
+  ymax = 100,
+  fill = color_vec
+)
+
+# plot_gt <-
+  pix_IOTime |>
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits), fill = keyword) +
+    # geom_col(alpha=0.7, size=1) +
+    ggplot2::geom_line(alpha = 0.6, size = 1, color = "purple4") +
+    ggplot2::geom_point(alpha = 0.6, size = 1.5, color = "purple4") +
+    ggplot2::geom_rect(
+      data = highlight_periods, ggplot2::aes(
+        xmin = xmin, xmax = xmax,
+        ymin = ymin, ymax = ymax, fill = fill
+      ),
+      alpha = 0.15, inherit.aes = FALSE
+    ) +
+    # scale_fill_manual(values = c("lightblue", "lightgreen")) +
+    ggplot2::scale_fill_manual(values = color_vec) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none")
+```
+```{r fun graph line}
+#' plot line and dots time series
+g_line <- function(df, color = "purple4", line_size = 1, dot_size = 1.5, alpha = 0.6) {
+
+  years <- lubridate::year(df$date)
+  x_min <- as.Date(c("2021-01-01", "2023-01-01", "2025-01-01"))
+  color_vec <- rep("lightgray", length(x_min))
+
+# Define periods to highlight
+  highlight_periods <- data.frame(
+    # xmin = as.Date(c('2023-03-01', '2023-07-01')),
+    xmin = x_min,
+    # xmax = as.Date(c('2023-05-01', '2023-09-01')),
+    xmax = as.Date(c("2022-01-01", "2024-01-01", max(pix_IOTime$date))),
+    ymin = 0,
+    ymax = 100,
+    fill = color_vec
+  )
+
+  df |>
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits), fill = keyword) +
+    ggplot2::geom_line(alpha = alpha , size = line_size, color = color) +
+    ggplot2::geom_point(alpha = alpha , size = dot_size , color = color) +
+    ggplot2::geom_rect(
+      data = highlight_periods, ggplot2::aes(
+        xmin = xmin, xmax = xmax,
+        ymin = ymin, ymax = ymax, fill = fill
+      ),
+      alpha = 0.15, inherit.aes = FALSE
+    ) +
+    # scale_fill_manual(values = c("lightblue", "lightgreen")) +
+    ggplot2::scale_fill_manual(values = color_vec) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none")
+
+}
+data_capuccino |> interest_over_time() |> g_line()
+```

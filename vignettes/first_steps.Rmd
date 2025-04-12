@@ -21,5 +21,39 @@ To find the timezone names, use the native function:
 OlsonNames()
 ```
 
-IS possible to search for categories without the need of the API key.
+## search using categories
+It is possible to search for categories without the need of the API key.
+The categories follows the Google Knoweledge Graph ID.
 
+
+```{r data_capuccino}
+# loading the sample data
+data("data_capuccino")
+```
+
+looking the items of the sample data (list object). The function names are exactly the same as the list items from search_trend()
+
+```{r data_capuccino inspect items }
+data_capuccino |> interest_by_region(clean = T)
+data_capuccino |> interest_over_time()
+data_capuccino |> interest_by_country()
+data_capuccino |> interest_by_region()
+data_capuccino |> interest_by_dma()
+data_capuccino |> interest_by_city()
+data_capuccino |> related_topics()
+data_capuccino |> related_queries()
+```
+
+Ploting the data. tidytRen also comes with a function to plot the data. They are all ggplot based, making it easier to customize.
+
+```{r plot g_line}
+data_capuccino |> interest_over_time() |> g_line()
+```
+With more parameters
+```{r plot g_line 2}
+data_capuccino |> interest_over_time() |> 
+  g_line(color = "darkblue" , line_size = 2, dot_size = 2.5, alpha = 0.3) + 
+  # using normal ggplot functions
+  ggplot2::labs(title = 'Searches in Google for "Capuccino"' , 
+    x = "Years", y = "Hits: Relative Values (0 to 100)")
+```

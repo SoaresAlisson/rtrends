@@ -6,6 +6,9 @@
 \usage{
 related_topics(search_list)
 }
+\arguments{
+\item{search_list}{the search list from search_trend or gtrendsR::gtrends()}
+}
 \description{
 extract related topics from list object from search_trend()
 }

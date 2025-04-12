@@ -3,11 +3,14 @@
 %   R/search.sync-conflict-20250215-164523-OMI47BX.R
 \name{interest_by_country}
 \alias{interest_by_country}
-\title{interest_by_country in tidyformat}
+\title{interest_by_country in tibble}
 \usage{
 interest_by_country(search_list)
 
 interest_by_country(search_list)
+}
+\arguments{
+\item{search_list}{the search list from search_trend or gtrendsR::gtrends()}
 }
 \description{
 prepare dataframe interest_by_country

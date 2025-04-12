@@ -6,6 +6,9 @@
 \usage{
 interest_by_dma(search_list)
 }
+\arguments{
+\item{search_list}{the search list from search_trend or gtrendsR::gtrends()}
+}
 \description{
 prepare dataframe interest_by_dma
 }

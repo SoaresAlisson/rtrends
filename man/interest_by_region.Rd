@@ -7,7 +7,7 @@
 interest_by_region(search_list, clean = F)
 }
 \arguments{
-\item{search_list}{the search list from search_trend}
+\item{search_list}{the search list from search_trend or gtrendsR::gtrends()}
 
 \item{clean}{clean the location names, erasing "State of"}
 }

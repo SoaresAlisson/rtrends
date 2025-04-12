@@ -173,3 +173,53 @@ geom_bg_dates <- function(date_df, alpha = 0.15, fill = "lightgrey") {
     show.legend = FALSE
   )
 }
+
+#' Plot line and dots time series
+#' 
+#' @description
+#' plot line and dots time series
+#'
+#' @param df dataframe
+#' @param color color. Default: "purple4"
+#' @param line_size line size. Default: 1
+#' @param dot_size dot size. Default: 1.5
+#' @param alpha transparency. Default: 0.6
+#' @export
+#' 
+#' @examples
+#' data_capuccino |> interest_over_time() |> g_line()
+g_line <- function(df, color = "purple4", line_size = 1, dot_size = 1.5, alpha = 0.6) {
+
+  years <- lubridate::year(df$date)
+  x_min <- as.Date(c("2021-01-01", "2023-01-01", "2025-01-01"))
+  color_vec <- rep("lightgray", length(x_min))
+
+# Define periods to highlight
+  highlight_periods <- data.frame(
+    # xmin = as.Date(c('2023-03-01', '2023-07-01')),
+    xmin = x_min,
+    # xmax = as.Date(c('2023-05-01', '2023-09-01')),
+    xmax = as.Date(c("2022-01-01", "2024-01-01", max(pix_IOTime$date))),
+    ymin = 0,
+    ymax = 100,
+    fill = color_vec
+  )
+
+  df |>
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits), fill = keyword) +
+    ggplot2::geom_line(alpha = alpha , size = line_size, color = color) +
+    ggplot2::geom_point(alpha = alpha , size = dot_size , color = color) +
+    ggplot2::geom_rect(
+      data = highlight_periods, ggplot2::aes(
+        xmin = xmin, xmax = xmax,
+        ymin = ymin, ymax = ymax, fill = fill
+      ),
+      alpha = 0.15, inherit.aes = FALSE
+    ) +
+    # scale_fill_manual(values = c("lightblue", "lightgreen")) +
+    ggplot2::scale_fill_manual(values = color_vec) +
+    ggplot2::theme_minimal() +
+    ggplot2::theme(legend.position = "none")
+
+}
+
