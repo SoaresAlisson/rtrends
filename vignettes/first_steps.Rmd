@@ -49,7 +49,9 @@ Ploting the data. tidytRen also comes with a function to plot the data. They are
 ```{r plot g_line}
 data_capuccino |> interest_over_time() |> g_line()
 ```
-With more parameters
+
+With more parameters and customizations with ggplot
+
 ```{r plot g_line 2}
 data_capuccino |> interest_over_time() |> 
   g_line(color = "darkblue" , line_size = 2, dot_size = 2.5, alpha = 0.3) + 

@@ -106,7 +106,7 @@ usethis::use_data(data_capuccino, overwrite = TRUE)
 ```
 
 # Dataframe 
-```{r tempo}
+```{r trible times ex}
 tibble::tribble(
   ~time, ~description,
   "now 1-H", "Last hour",
@@ -129,8 +129,8 @@ URL |>
   httr2::req_perform()
 # retorna 429 too many request
 ```
-# search by 
-```{r}
+# funs search by 
+```{r fun search_trend}
 
 req_google  <- function(variables) {
     
@@ -152,7 +152,40 @@ search_trend <- function(keyword, summarize = FALSE ) {
   }
 }
 ```
+```{r fun related_topics}
+related_topics <- function(search_list) {
+  # search_list <- pix #$related_topics
+  item_name = "related_topics"
 
+  # if(! is.null( search_list[[item_name]] ) ){
+  if(! is_item_empty(search_list, item_name) ) {
+    item <- search_list[[item_name]]
+
+    is_object_matrix <- any(class(item) %in% "matrix")
+
+    if(is_object_matrix){
+      cols <- colnames(search_list[[item_name]])
+      search_list[[item_name]] |> 
+        tibble::as_tibble() |>
+        dplyr::mutate(dplyr::across(dplyr::all_of(cols),as.character)) |>
+        # dplyr::mutate(
+        #   geo = as.character(geo),
+        #   keyword = as.character(keyword),
+        #   category = as.character(category),
+        # ) |>
+        sto::nothing()
+    } else {
+      search_list[[item_name]] |> 
+        tibble::as_tibble() 
+    }
+
+  } else {
+    stop_msg(item_name)
+  }}
+
+data_capuccino |> related_topics()
+
+```
 # cookies
 https://httr2.r-lib.org/reference/req_cookie_preserve.html
  to set client side cookies that are sent to the server.
@@ -165,7 +198,7 @@ URL <- f("https://trends.google.com/trends/explore?q={term}")  |> URLencode()
 ```
 
 
-```{r}
+```{r httr2}
 httr2::req_cookie_preserve()
 
 path <- tempfile()
@@ -177,7 +210,7 @@ request(URL) |>
   resp_body_json()
 
 ```
-```{r deepseek}
+```{r deepseek request GET}
 response <- request(URL) %>%
   req_method("GET") %>%
   # req_body_form(list(username = "your_username", password = "your_password")) %>%

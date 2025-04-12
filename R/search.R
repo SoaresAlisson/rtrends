@@ -194,23 +194,20 @@ interest_by_dma <- function(search_list) {
 #' @examples
 #' data_capuccino |> related_topics()
 related_topics <- function(search_list) {
-  # search_list <- pix #$related_topics
   item_name = "related_topics"
 
-  # if(! is.null( search_list[[item_name]] ) ){
   if(! is_item_empty(search_list, item_name) ) {
+
     item <- search_list[[item_name]]
 
     is_object_matrix <- any(class(item) %in% "matrix")
 
     if(is_object_matrix){
+      cols <- colnames(search_list[[item_name]])
       search_list[[item_name]] |> 
         tibble::as_tibble() |>
-        dplyr::mutate(
-          geo = as.character(geo),
-          keyword = as.character(keyword),
-          category = as.character(category),
-        )
+        # convert all columns to character
+        dplyr::mutate(dplyr::across(dplyr::all_of(cols), as.character)) 
     } else {
       search_list[[item_name]] |> 
         tibble::as_tibble() 
@@ -218,8 +215,7 @@ related_topics <- function(search_list) {
 
   } else {
     stop_msg(item_name)
-  }
-}
+  }}
 
 
 #' related queries 
