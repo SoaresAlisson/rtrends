@@ -24,7 +24,7 @@ tidyTrend format the integers anda dates so is ready to use, in tibble instead o
 
 ## Installation
 
-We will install development versions of the packages, istead of the CRAN version, since the first has some bug fixes.
+We will install development versions of the packages, instead of the CRAN version, since the first has some bug fixes.
 To do so, we can use at least two packages: `pak` or  `devtools`. We advise to use pak, but devtools also works.
 You can install the development version of codifyR like so:
 

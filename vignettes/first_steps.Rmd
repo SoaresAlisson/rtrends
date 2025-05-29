@@ -10,7 +10,7 @@ After installing the package:
 library(tidytRend)
 ```
 Make a search
-```{r search}
+```{r search, eval=FALSE}
 search_trend("PIX", )
 ```
 ISO3166-2 country code
@@ -18,15 +18,16 @@ ISO3166-2 country code
 To find the timezone names, use the native function:
 
 ```{r}
-OlsonNames()
+OlsonNames() |> 
+  # restricting the total amount of results to be displayed here in example
+  head(30)
 ```
 
 ## search using categories
 It is possible to search for categories without the need of the API key.
-The categories follows the Google Knoweledge Graph ID.
+The categories follows the Google Knoweledge Graph ID and returns mid (Machine ID).
 
-
-```{r data_capuccino}
+```{r data_capuccino, eval=FALSE, echo=FALSE, include=FALSE}
 # loading the sample data
 data("data_capuccino")
 ```
@@ -34,14 +35,14 @@ data("data_capuccino")
 looking the items of the sample data (list object). The function names are exactly the same as the list items from search_trend()
 
 ```{r data_capuccino inspect items }
-data_capuccino |> interest_by_region(clean = T)
 data_capuccino |> interest_over_time()
 data_capuccino |> interest_by_country()
-data_capuccino |> interest_by_region()
 data_capuccino |> interest_by_dma()
 data_capuccino |> interest_by_city()
 data_capuccino |> related_topics()
 data_capuccino |> related_queries()
+data_capuccino |> interest_by_region()
+data_capuccino |> interest_by_region(clean = T)
 ```
 
 Ploting the data. tidytRen also comes with a function to plot the data. They are all ggplot based, making it easier to customize.

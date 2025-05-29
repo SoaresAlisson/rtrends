@@ -3,21 +3,22 @@
 %   R/search.sync-conflict-20250215-164523-OMI47BX.R
 \name{search_trend}
 \alias{search_trend}
-\title{search for trends in Google}
+\title{search for trends in Google and YouTube}
 \usage{
 search_trend(...)
 
 search_trend(...)
 }
 \description{
-search for trends in Google and get a tibble.
+search for trends in Google or YouTube and get a tibble(datafame).
 
 search for trends in Google and get a tibble.
 }
 \examples{
 \dontrun{
-pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 pix <- search_trend("PIX", geo = "BR")
+Search using a time range:
+pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 }
 pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 pix <- search_trend("PIX", geo = "BR")

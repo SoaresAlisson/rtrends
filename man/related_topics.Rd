@@ -13,5 +13,6 @@ related_topics(search_list)
 extract related topics from list object from search_trend()
 }
 \examples{
+data("data_capuccino") # loading an exemple of data returned from search_trend()
 data_capuccino |> related_topics()
 }

@@ -4,6 +4,7 @@
 devtools::
 sto::ll("sto dplyr gtrendsR ggplot2 httr2")
 detach("package:gtrendsR", unload=TRUE)
+library(tidytRend)
 options(browser = "firefox")
 ```
 ```{r available}
@@ -11,6 +12,8 @@ available::available("tidytRend") # TRUE
 ```
 ```{r build_readme/  vignette}
 usethis::use_readme_rmd()
+devtools::clean_vignettes()
+devtools::build_vignettes(pkg = ".")
 devtools::build_vignettes("vignettes")
 devtools::build_vignettes("vignettes/codifing.Rmd")
 These files can be checked into version control, so they can be viewed with browseVignettes() and vignette() if the package has been loaded with load_all()
@@ -24,10 +27,14 @@ usethis::use_github_links() #  If a package is already connected to a remote Git
 devtools::build_readme() # locates your README.Rmd and builds it into a README.md
 devtools::build_manual() # Create package pdf manual
 # usethis::use_pkgdown() # is a function you run once and it does the initial, minimal setup necessary to start using pkgdown:
+
+# devtools::build_articles() # Create package pdf manual
 pkgdown::build_site_github_pages()
 # pkgdown::build_site() # is a function you’ll call repeatedly, to re-render your site locally. In an extremely barebones package, https://r-pkgs.org/website.html
 # devtools::build_site() # Execute pkgdown build_site in a package
 # build_site() is a shortcut for pkgdown::build_site()
+data(package = "tidytRend")
+ls("package:tidytRend")
 ```
 
 ## search
@@ -86,8 +93,11 @@ pix |>
     x = "Ano", y = "Valores (0 a 100)") 
 ```
 
-## search capuccin example
-```{r capuccino search save}
+## package Data examples: 
+```{r data}
+data(package = "tidytRend")
+```
+```{r data capuccino search save}
 g_trend <- gtrendsR::gtrends("capuccino", #geo = "BR",  
     time = "today+5-y"  
   # time = "2020-09-01 2025-01-17"
@@ -103,7 +113,13 @@ list.files("./data")
 # save(g_trend, file = "./data/data_capuccino.rda")
 data_capuccino <- g_trend
 usethis::use_data(data_capuccino, overwrite = TRUE)
+usethis::use_data(data_capuccino, overwrite = TRUE, name = "data_capuccino")
 ```
+```{r data search category }
+TODO ex. search by categories, using 2 
+footbal <- c("Cristiano Ronaldo", "Lionel Messi")
+```
+
 
 # Dataframe 
 ```{r trible times ex}
@@ -129,7 +145,7 @@ URL |>
   httr2::req_perform()
 # retorna 429 too many request
 ```
-# funs search by 
+# functions
 ```{r fun search_trend}
 
 req_google  <- function(variables) {
@@ -186,6 +202,7 @@ related_topics <- function(search_list) {
 data_capuccino |> related_topics()
 
 ```
+
 # cookies
 https://httr2.r-lib.org/reference/req_cookie_preserve.html
  to set client side cookies that are sent to the server.

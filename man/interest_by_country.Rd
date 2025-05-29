@@ -16,5 +16,6 @@ interest_by_country(search_list)
 prepare dataframe interest_by_country
 }
 \examples{
+data("data_capuccino") # loading an exemple of data returned from search_trend()
 data_capuccino |> interest_by_country()
 }

@@ -2,6 +2,8 @@
 
 export(date_seq)
 export(g_bar)
+export(g_line)
+export(g_lines)
 export(geom_bg_dates)
 export(interest_by_city)
 export(interest_by_country)

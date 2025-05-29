@@ -13,5 +13,6 @@ interest_by_dma(search_list)
 prepare dataframe interest_by_dma
 }
 \examples{
+data("data_capuccino") # loading an exemple of data returned from search_trend()
 data_capuccino |> interest_by_dma()
 }

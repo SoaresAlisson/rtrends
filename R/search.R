@@ -2,27 +2,29 @@
 
 # missing: 
 
-#' search for trends in Google
+#' search for trends in Google and YouTube
 #'
 #' @description
-#' search for trends in Google and get a tibble.
+#' search for trends in Google or YouTube and get a tibble(datafame).
 #'
 #' @export
 #' @import gtrendsR
 #' @examples
 #'\dontrun{
-#' pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 #' pix <- search_trend("PIX", geo = "BR")
+#' Search using a time range:
+#' pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 #' }
 search_trend <- function(...) {
+  # search_trend <- function(keyword, time = "today+5-y", geo = "", gprop = "" ) {
   g_trend <- gtrendsR::gtrends(
+     ...,
     # keyword = keywords,
     # time = time,
-    ...
     # geo = geo,
-    # gprop = gprop
+    # gprop = gprop,
     # category = 0,
-    # hl = "en-US",
+    hl = "en-US",
     # compared_breakdown = FALSE,
     # low_search_volume = FALSE,
     # cookie_url = "http://trends.google.com/Cookies/NID",
@@ -41,7 +43,8 @@ search_trend <- function(...) {
 
 #' @noRd
 stop_msg <- function(item_name){
-  msg <- paste0('The requested item "',item_name  ,'" do not contain any data.')
+  msg <- paste0('The requested item "', 
+    item_name  ,'" do not contain any data.')
   # stop(msg)
   warning(msg)
 }
@@ -57,6 +60,7 @@ stop_msg <- function(item_name){
 #' @export
 #'
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_over_time()
 interest_over_time <- function(search_list, less_one = NA) {
   # less_one <- "d1"
@@ -88,6 +92,7 @@ interest_over_time <- function(search_list, less_one = NA) {
 #' @param clean clean the location names, erasing "State of"
 #'
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_by_region()
 interest_by_region <- function(search_list, clean = F) {
 
@@ -121,6 +126,7 @@ interest_by_region <- function(search_list, clean = F) {
 #'
 #' @export
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_by_city()
 interest_by_city <- function(search_list) {
 
@@ -140,11 +146,15 @@ interest_by_city <- function(search_list) {
 
 #' interest_by_country in tibble 
 #'
-#' @description prepare dataframe interest_by_country
+#' @description 
+#' prepare dataframe interest_by_country
+#'
 #' @param search_list the search list from search_trend or gtrendsR::gtrends()
-#' 
+#'
 #' @export
+#'
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_by_country()
 interest_by_country <- function(search_list) {
 
@@ -167,6 +177,7 @@ interest_by_country <- function(search_list) {
 #' @param search_list the search list from search_trend or gtrendsR::gtrends()
 #' @export
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_by_dma()
 interest_by_dma <- function(search_list) {
 
@@ -192,6 +203,7 @@ interest_by_dma <- function(search_list) {
 #'
 #' @export
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> related_topics()
 related_topics <- function(search_list) {
   item_name = "related_topics"
@@ -226,6 +238,7 @@ related_topics <- function(search_list) {
 #'
 #' @export
 #' @examples
+#' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> related_queries()
 related_queries <- function(search_list) {
 

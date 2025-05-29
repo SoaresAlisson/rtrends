@@ -30,7 +30,9 @@ countries_subs <- tibble::tribble(
   "United States", "United States of America"
 )
 
-save(countries_subs, file="data/countries.RData")
+# save(countries_subs, file="data/countries.RData")
+usethis::use_data(countries_subs, overwrite = TRUE)
+usethis::use_data(countries_subs, overwrite = TRUE, name = "countries_dict")
 ```
 ```{r}
 list.files()

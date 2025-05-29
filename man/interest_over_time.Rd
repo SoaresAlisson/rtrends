@@ -15,5 +15,6 @@ interest_over_time(search_list, less_one = NA)
 transform list$interest_over_time into tibble, with appropriate data types.
 }
 \examples{
+data("data_capuccino") # loading an exemple of data returned from search_trend()
 data_capuccino |> interest_over_time()
 }

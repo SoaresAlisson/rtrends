@@ -2,12 +2,12 @@
 #'
 #'  @description
 #' function to search for the category of the searched term. The results varies
-#' with the local of the search. It uses the Google Knowledge Graph ID.
+#' with the local of the search. The categories used are Google Knowledge Graph ID.
 #'
-#' @returns tibble with type, mid (Machine ID) and title
+#' @returns dataframe with type, mid (Machine ID) and title
 #'
 #' @param term term to be searched
-#' @param lang language
+#' @param lang language, like "pt-BR", "en-US", "en", etc.
 #' @param tz time zone. 
 #'
 #' @export
@@ -32,6 +32,7 @@ search_category <- function(term, lang = "pt-BR", tz = 180) {
   json <- json_file[2] |> jsonlite::fromJSON()
   json$default$topics |>
     tibble::as_tibble() |>
-    dplyr::select(type, mid, title )
+    dplyr::select(type, mid, title) |> 
+    data.frame()
 # TODO. search não retorna nada, como em Pizzagate
 }

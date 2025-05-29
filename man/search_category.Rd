@@ -9,17 +9,17 @@ search_category(term, lang = "pt-BR", tz = 180)
 \arguments{
 \item{term}{term to be searched}
 
-\item{lang}{language}
+\item{lang}{language, like "pt-BR", "en-US", "en", etc.}
 
 \item{tz}{time zone.}
 }
 \value{
-tibble with type, mid (Machine ID) and title
+dataframe with type, mid (Machine ID) and title
 }
 \description{
 @description
 function to search for the category of the searched term. The results varies
-with the local of the search. It uses the Google Knowledge Graph ID.
+with the local of the search. The categories used are Google Knowledge Graph ID.
 }
 \examples{
 search_category("Capuccino")
