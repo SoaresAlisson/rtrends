@@ -138,12 +138,20 @@ date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
 
 #' return the peaks of dataframe generated with tidy_interest_over_time
 #'
+#' @description
+#' return the peaks of dataframe generated with tidy_interest_over_time, using
+#' the index of the peak.
+#' 
+#' @param DF dataframe generated with tidy_interest_over_time
+#' @param idx index of peaks. E.g. idx = 1 returns the first peak, idx = 2 
+#' returns the second peak, etc.
+#'
 #' @export
 #'
 #' @examples
-#' peak(pix_IOTime)
-#' peak(pix_IOTime, 1)
-peak <- function(DF, idx = NA) {
+#' peaks(pix_IOTime)
+#' peaks(pix_IOTime, 1)
+peaks <- function(DF, idx = NA) {
   DF <- DF |> dplyr::arrange(-hits)
 
   if (is.na(idx)) {
@@ -184,6 +192,7 @@ geom_bg_dates <- function(date_df, alpha = 0.15, fill = "lightgrey") {
 #' @param line_size line size. Default: 1
 #' @param dot_size dot size. Default: 1.5
 #' @param alpha transparency. Default: 0.6
+#'
 #' @export
 #' 
 #' @examples

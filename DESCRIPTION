@@ -1,6 +1,6 @@
-Package: tidytRend
+Package: rtrend
 Type: Package
-Title: search  Google Trends data and returns it in a ready to use mode
+Title: search Google Trends data and returns it in a ready to use mode
 Version: 0.1.0
 Authors@R: 
     person("Alisson", "Soares", 
@@ -9,7 +9,7 @@ Authors@R:
     comment = c(ORCID = "0009-0004-5497-5572" ) )
 Maintainer: Alisson Soares <soares.alisson@yahoo.com.br>
 Description: Retrieve data from Google Trends (Stats of user searches in Google 
-    and YouTube) in ready to use format. It allows search using terms and categories,
+    and YouTube) in tibble format. It allows search using terms and categories,
     the search for and using categories (entities, or "things, not stings").
 License: GPL-3
 Encoding: UTF-8

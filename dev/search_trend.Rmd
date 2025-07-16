@@ -1,0 +1,66 @@
+
+
+Add repeat search in x time
+```{r }
+haarp <- gtrendsR::gtrends("/m/0jrl0", geo = "br", gprop = "web")
+```
+
+In R, I'm using the command `haarp <- gtrendsR::gtrends("/m/0jrl0", geo = "br", gprop = "web")` and getting the message `Error in get_widget(comparison_item, category, gprop, hl, cookie_url,  : widget$status_code == 200 não é TRUE`. I want to wrap it into an function that 1) know that this error occurred and 2) repeat the search in x time.
+
+```{r }
+library(gtrendsR)
+
+haarp <- NULL
+max_retries <- 10
+retry_delay <- 60
+for (i in seq_len(max_retries)) {
+  tryCatch({
+    haarp <- gtrends("/m/0jrl0", geo = "br", gprop = "web")
+    break
+  }, error = function(e) {
+    cat("Error occurred on attempt", i, ":", e$message, "\n")
+    Sys.sleep(retry_delay)
+  })
+}
+
+if (is.null(haarp)) {
+    stop("Maximum retries reached without success.")
+  } else {
+    saveRDS(haarp, "haarp.rds")
+}
+```
+```{r fun}
+# library(gtrendsR)
+search_trend <- function(keyword, time = "today+5-y", geo = "",  
+                         gprop = c("web", "news", "images", "froogle", "youtube"), 
+                         max_retries = 10, retry_delay = 60, ...) {
+  # searched_trend <- NULL
+  # retry_delay <- 60
+  for (i in seq_len(max_retries)) {
+    tryCatch({
+      searched_trend <- gtrendsR::gtrends(keyword = keyword, time = time, 
+        geo = geo, gprop = gprop, ...)
+      break
+    }, error = function(e) {
+        cat("Error occurred on attempt", i, "of", max_retries, 
+          "at", Sys.time()  |> format( "%Y-%m-%d %H:%M:%S") , ". Error message:\n", 
+          e$message, ".\nRetrying in", retry_delay, "seconds.")
+
+      if (i == max_retries) {
+        stop("Maximum retries reached without success.")
+      } else {
+          Sys.sleep(retry_delay)
+      }
+    })
+  }
+
+  # if (is.null(searched_trend)) {
+  #   stop("Maximum retries reached without success.")
+  # }
+
+  return(searched_trend)
+}
+```
+```{r test fun search_trend}
+haarp <- search_trend("/m/0jrl0", geo = "br", max_retries = 2)
+```

@@ -1,45 +1,55 @@
-# library(gtrendsR)
-
 # missing: 
 
 #' search for trends in Google and YouTube
 #'
 #' @description
-#' search for trends in Google or YouTube and get a tibble(datafame).
+#' search for trends in Google or YouTube and get a tibble(datafame). 
+#' If an error occurs, it will try again by dafault for a maximum of 10 times 
+#' (param max_retries), with interval of 60 seconds (param retry_delay).
+#'
+#' @arguments
+#' @param keyword the keyword to be searched
+#' @param time the timespan 
+#' @param geo the location. Let empty to search in the whole world
+#' @param gprop the type of search. Options: web, news, images, froogle, youtube.
+#' @param max_retries . the maximum number of retries
+#' @param retry_delay the delay in seconds between retries
 #'
 #' @export
 #' @import gtrendsR
+#'
 #' @examples
 #'\dontrun{
 #' pix <- search_trend("PIX", geo = "BR")
 #' Search using a time range:
 #' pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
 #' }
-search_trend <- function(...) {
-  # search_trend <- function(keyword, time = "today+5-y", geo = "", gprop = "" ) {
-  g_trend <- gtrendsR::gtrends(
-     ...,
-    # keyword = keywords,
-    # time = time,
-    # geo = geo,
-    # gprop = gprop,
-    # category = 0,
-    hl = "en-US",
-    # compared_breakdown = FALSE,
-    # low_search_volume = FALSE,
-    # cookie_url = "http://trends.google.com/Cookies/NID",
-    # tz = 0,
-    # onlyInterest = FALSE
-  )
-  # interest_over_time(g_trend)
-  gtrend
-  # g_trend$interest_over_time |>
-  #   dplyr::mutate(
-  #     hits = gsub("<1", less_one, hits),
-  #     hits = as.numeric(hits),
-  #     date = as.Date(date)
-  #   ) |> tibble::as_tibble()
+search_trend <- function(keyword, time = "today+5-y", geo = "",  
+                         gprop = c("web", "news", "images", "froogle", "youtube"), 
+                         max_retries = 10, retry_delay = 60, ...) {
+  # searched_trend <- NULL retry_delay <- 60
+  for (i in seq_len(max_retries)) {
+    tryCatch({
+      searched_trend <- gtrendsR::gtrends(keyword = keyword, 
+        geo = geo, gprop = gprop, ...)
+      break
+    }, error = function(e) {
+        cat("Error occurred on attempt", i, "of", max_retries, 
+          "at", Sys.time()  |> format( "%Y-%m-%d %H:%M:%S") , 
+          ". Error message:\n", e$message)
+
+      if (i == max_retries) {
+          stop("\nMaximum retries reached without success.")
+        }  else {
+          cat(".\nRetrying in", retry_delay, "seconds.")
+          Sys.sleep(retry_delay)
+      }
+    })
+  }
+
+  return(searched_trend)
 }
+
 
 #' @noRd
 stop_msg <- function(item_name){

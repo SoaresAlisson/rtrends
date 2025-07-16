@@ -6,6 +6,11 @@
 \usage{
 plot_map(gtrend, text_legend = FALSE)
 }
+\arguments{
+\item{gtrend}{dataframe with gtrend data}
+
+\item{text_legend}{if TRUE, add text legend}
+}
 \description{
-plot world map
+plot world map from gtrend data
 }

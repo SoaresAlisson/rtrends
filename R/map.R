@@ -1,6 +1,12 @@
 
 #' plot world map
 #'
+#' @description
+#' plot world map from gtrend data
+#'
+#' @param gtrend dataframe with gtrend data
+#' @param text_legend if TRUE, add text legend
+#'
 #' @export
 plot_map <- function( gtrend, text_legend = FALSE) {
   country_hits <- interest_by_country(gtrend)
@@ -29,7 +35,8 @@ plot_map <- function( gtrend, text_legend = FALSE) {
     ) +
     # theme(legend.position = "bottom", , legend.title  = "hits") +
     ggplot2::labs(fill = "Hits", 
-      title = f('Googe Searches'), 
+      # title = f('Googe Searches'), 
+      title = f('Googe Searches for "{term}"'), 
       # x = "", y = "" 
     ) 
 }

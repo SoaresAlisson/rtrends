@@ -4,6 +4,7 @@
 devtools::
 sto::ll("sto dplyr gtrendsR ggplot2 httr2")
 detach("package:gtrendsR", unload=TRUE)
+detach("package:tidytRend", unload=TRUE)
 library(tidytRend)
 options(browser = "firefox")
 ```
