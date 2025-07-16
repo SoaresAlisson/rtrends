@@ -7,7 +7,7 @@ output: pdf_document
 After installing the package:
 
 ```{r load}
-library(tidytRend)
+library(rtrends)
 ```
 Make a search
 ```{r search, eval=FALSE}

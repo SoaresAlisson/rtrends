@@ -1,4 +1,4 @@
-Package: rtrend
+Package: rtrends
 Type: Package
 Title: search Google Trends data and returns it in a ready to use mode
 Version: 0.1.0
@@ -14,8 +14,8 @@ Description: Retrieve data from Google Trends (Stats of user searches in Google
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-URL: https://github.com/SoaresAlisson/codifyR
-BugReports: https://github.com/SoaresAlisson/codifyR/issues
+URL: https://github.com/SoaresAlisson/rtrends
+BugReports: https://github.com/SoaresAlisson/rtrends/issues
 RoxygenNote: 7.3.2
 Depends: 
     R (>= 3.5)

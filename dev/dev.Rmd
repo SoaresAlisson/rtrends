@@ -10,6 +10,9 @@ options(browser = "firefox")
 ```
 ```{r available}
 available::available("tidytRend") # TRUE
+available::available("rtrends") # TRUE
+available::available("trends") # TRUE
+available::available("trendsr") # TRUE
 ```
 ```{r build_readme/  vignette}
 usethis::use_readme_rmd()
