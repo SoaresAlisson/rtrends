@@ -42,3 +42,24 @@
 #' plot world maps
 #'
 "WorldData"
+
+
+#' Dataset: trending searches in Brazil, as returned by trending_now()
+#'
+#' @description
+#' Example dataset for the trending searches feature. It was captured with
+#' \code{trending_now(geo = "BR", period = "now")} and kept as returned by the
+#' function, so \code{\link[=tidy_trending]{tidy_trending}()} can be
+#' demonstrated without any request to Google.
+#'
+#' @format ## A list object with the parsed trending payload:
+#' \describe{
+#'   \item{meta}{\code{NULL}, as returned by Google.}
+#'   \item{trends}{a list of trends, one item per trending search, with the
+#'   title, search volume, start/end date, category id and related queries.}
+#' }
+#' Attributes: \code{geo}, \code{period}, \code{hours}, \code{lang},
+#' \code{retrieved_at}, \code{source} (\code{"page"}, \code{"batchexecute"}
+#' or \code{"rss"}) and \code{categories} (named vector with the category ids
+#' and names read from the trending page).
+"data_trending_br"

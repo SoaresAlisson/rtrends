@@ -13,7 +13,9 @@
 #' @export
 #'
 #' @examples
+#' \dontrun{
 #' search_category("Capuccino")
+#' }
 search_category <- function(term, lang = "pt-BR", tz = 180) {
 # autocomplete <- function(term, lang = "pt-BR", tz = 180) {
   # term <- c("Capuccino", "Fernando Haddad")[2]

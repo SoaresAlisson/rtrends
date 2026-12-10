@@ -4,17 +4,19 @@
 # rtrends
 
 <!-- badges: start -->
+
 <!-- badges: end -->
 
-The package {rtrends} returns data from user searches in Google and
-YouTube. The goal of rtrends is to capture data from Google Trends and
-return it in tibble format, ready to use. It relies on
+The package {rtrends} returns aggregated data from user searches in
+Google and YouTube. The goal of rtrends is to capture data from Google
+Trends and return it in tibble format, ready to use. It relies on
 [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that
-returns all data as pure text and rtrends makes life a little easier,
-repeating the search in case of error, and doing some of the post
-processing. Rrend format the integers anda dates so is ready to use, in
-tibble instead of traditional data frame. It also comes with some
-visualization tools, all based in ggplot2.
+returns all data as pure text. The package rtrends makes life a little
+easier, <!-- repeating the search in case of error, and  --> doing some
+of the post processing. Rrend format the integers anda dates so is ready
+to use, in tibble instead of traditional data frame. It also comes with
+some visualization tools, all based in ggplot2, so the user can
+customize it further.
 
 ## Installation
 
@@ -73,9 +75,53 @@ Searching for the keyword
 trend <- search_trend("capuccino")
 ```
 
+Retrieving the trending searches of a country
+
+``` r
+trending_now(geo = "BR") |>
+  tidy_trending()
+```
+
 <!-- Dados do youtube -->
+
 <!-- Fizeram melhora no sistema de coleta em: -->
+
 <!-- - 12/05/2022 -->
+
 <!-- - 10/01/2023 -->
 
 Check the vignettes of the package
+
+## similar projects
+
+- [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/). “An
+  interface for retrieving and displaying the information returned
+  online by Google Trends is provided.”
+- [trendyy](https://cran.r-project.org/web/packages/trendyy/index.html).”trendyy
+  is a package to provide a tidy interface to the gtrendsR package”. Is
+  a very similar package to the rtrends, that I only discovered after
+  rtrends was in a very advanced stage. But rtrends has many extra
+  feartures, like search for categories, repeated search in case of non
+  response from server, easy find of peak dates and some visualization
+  tools.
+- [gtrendshealth](https://cran.r-project.org/web/packages/gtrendshealth/index.html):
+  “Connects to the ‘Google Trends for Health’”
+- [globaltrends](https://cran.r-project.org/web/packages/globaltrends/index.html):
+  “offers insights such as degree of internationalization of firms and
+  organizations or dissemination of political, social, or technological
+  trends across the globe or within single countries”.
+- [PytrendsLongitudinalR](https://cran.r-project.org/web/packages/PytrendsLongitudinalR/index.html)
+  “‘Google Trends’ provides cross-sectional and time-series data on
+  searches, but lacks readily available longitudinal data. Researchers,
+  who want to create longitudinal ‘Google Trends’ on their own, face
+  practical challenges, such as normalized counts that make it difficult
+  to combine cross-sectional and time-series data and limitations in
+  data formats and timelines that limit data granularity over extended
+  time periods. This package addresses these issues and enables
+  researchers to generate longitudinal ‘Google Trends’ data. This
+  package is built on ‘pytrends’, a Python library that acts as the
+  unofficial ‘Google Trends API’ to collect ‘Google Trends’ data.”
+- [gchartsmap](https://github.com/odeleongt/gchartsmap). “Access ‘Google
+  Charts’ Map Data. This package connects to the ‘Google Charts’
+  geographic data resources, allowing the user to download contents to
+  use as a reference for related services like ‘Google Trends’.”

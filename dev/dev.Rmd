@@ -251,9 +251,27 @@ page <- URL  |> rvest::read_html()
 "https://trends.google.com/trends/explore?gprop=youtube&q=caf%C3%A9"
 "https://trends.google.com/trends/explore?gprop=news&q=caf%C3%A9"
 ```
+```{r }
+data("countries")
+countries
+```
+```{r }
+# link com codigos sugerido em gtrendsR:
+# https://unece.org/trade/cefact/UNLOCODE-Download
 
-
-
+# "https://service.unece.org/trade/locode/loc242csv.zip" |> download.file(destfile = "./dev/countries_loc242csv.zip")
+csvs <- list.files("./dev/loc242csv/", full.names = TRUE)
+csvs[1] |> read.csv() |> tibble::as_tibble() |>
+  dplyr::filter(grepl(X02, pattern = "(?i)br"))
+csvs[1] |> read.csv() |> tibble::as_tibble() |>
+  dplyr::filter(grepl(Canillo, pattern = "(?i)bras"))
+csvs[2] |> read.csv() |> tibble::as_tibble() |>
+  dplyr::filter(grepl(X.1, pattern = "(?i)bra"))
+csvs[3] |> read.csv() |> tibble::as_tibble() |>
+  dplyr::filter(grepl(X.1, pattern = "(?i)bra"))
+csvs[4] |> read.csv() |> tibble::as_tibble() |>
+  dplyr::filter(grepl(X.1, pattern = "(?i)bra"))
+```
 
 
 

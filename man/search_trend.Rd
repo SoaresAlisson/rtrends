@@ -2,14 +2,14 @@
 % Please edit documentation in R/search.R
 \name{search_trend}
 \alias{search_trend}
-\title{search for trends in Google and YouTube}
+\title{Search for trends in Google and YouTube}
 \usage{
 search_trend(
   keyword,
-  time = "today+5-y",
-  geo = "",
-  gprop = c("web", "news", "images", "froogle", "youtube"),
-  max_retries = 10,
+  time = "all",
+  geo = "all",
+  gprop = "froogle",
+  max_retries = 3,
   retry_delay = 60,
   ...
 )
@@ -17,20 +17,22 @@ search_trend(
 \arguments{
 \item{keyword}{the keyword to be searched}
 
-\item{time}{the timespan}
+\item{time}{the timespan. Default: "all", that is since 2004 until today.}
 
 \item{geo}{the location. Let empty to search in the whole world}
 
 \item{gprop}{the type of search. Options: web, news, images, froogle, youtube.}
 
-\item{max_retries}{. the maximum number of retries}
-
 \item{retry_delay}{the delay in seconds between retries}
+
+\item{max_retries.}{the maximum number of retries}
 }
 \description{
-search for trends in Google or YouTube and get a tibble(datafame). 
-If an error occurs, it will try again by dafault for a maximum of 10 times 
+search for trends in Google or YouTube and get a tibble(datafame).
+If an error occurs, it will try again by default for a maximum of 10 times
 (param max_retries), with interval of 60 seconds (param retry_delay).
+To a better description of the parameters, check
+https://cran.r-project.org/web/packages/gtrendsR/gtrendsR.pdf
 }
 \examples{
 \dontrun{

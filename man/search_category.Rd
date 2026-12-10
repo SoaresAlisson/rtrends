@@ -22,5 +22,7 @@ function to search for the category of the searched term. The results varies
 with the local of the search. The categories used are Google Knowledge Graph ID.
 }
 \examples{
+\dontrun{
 search_category("Capuccino")
+}
 }

@@ -25,7 +25,7 @@ g_bar <- function(DF, color = "purple", alpha = 0.5) {
 }
 
 
-#' Add vertical line and/or text near it
+#' Add vertical line and/or text near it to comment the graph
 #'
 #' @description
 #' Add vertical line and/or text near it
@@ -149,13 +149,17 @@ date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
 #' @export
 #'
 #' @examples
+#' data("data_capuccino")
+#' pix_IOTime <- data_capuccino |> interest_over_time()
 #' peaks(pix_IOTime)
 #' peaks(pix_IOTime, 1)
 peaks <- function(DF, idx = NA) {
   DF <- DF |> dplyr::arrange(-hits)
 
   if (is.na(idx)) {
-    DF
+    DF |>
+      # add number by peak order,
+      dplyr::mutate(peak_nth = dplyr::row_number())
   } else {
     dplyr::slice(DF, idx) |> dplyr::pull(date)
   }
@@ -224,7 +228,7 @@ g_line <- function(df, color = "purple4", line_size = 1, dot_size = 1.5, alpha =
         xmin = xmin, xmax = xmax,
         ymin = ymin, ymax = ymax, fill = fill
       ),
-      alpha = 0.15, inherit.aes = FALSE
+      alpha = 0.15, inherit.aes = FALSE, na.rm = TRUE
     ) +
     # scale_fill_manual(values = c("lightblue", "lightgreen")) +
     ggplot2::scale_fill_manual(values = color_vec) +
@@ -274,8 +278,8 @@ g_lines <- function(DF, line_size = 1.7, dot_size = 2.5, alpha = 1.3) {
 
   DF |>
     dplyr::mutate(
-      col_title = !!ensym(col_title)) |> 
-    ggplot(ggplot2::aes(x = date, y = hits )) +
+      col_title = !!rlang::ensym(col_title)) |> 
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits )) +
     ggplot2::geom_line(alpha = alpha , size = line_size, ggplot2::aes(color= col_title ))+
     # ggplot2::geom_line(alpha = alpha , size = line_size, color= title )+
     # ggplot2::geom_line(alpha = alpha , size = line_size)
@@ -294,7 +298,7 @@ g_lines <- function(DF, line_size = 1.7, dot_size = 2.5, alpha = 1.3) {
     ggplot2::theme_minimal() +
     # ggplot2::theme(legend.position = "none")
     ggplot2::theme(legend.position = "top", 
-      legend.title = element_blank()) 
+      legend.title = ggplot2::element_blank()) 
 }
 
 
