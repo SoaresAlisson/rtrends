@@ -1,6 +1,6 @@
 Package: rtrends
 Type: Package
-Title: search Google Trends data and returns it in a ready to use mode
+Title: search Google Trends and get ready to use data
 Version: 0.1.0
 Authors@R: 
     person("Alisson", "Soares", 
@@ -9,13 +9,25 @@ Authors@R:
     comment = c(ORCID = "0009-0004-5497-5572" ) )
 Maintainer: Alisson Soares <soares.alisson@yahoo.com.br>
 Description: Retrieve data from Google Trends (Stats of user searches in Google 
-    and YouTube) in tibble format. It allows search using terms and categories,
-    the search for and using categories (entities, or "things, not stings").
+    and YouTube) in tibble format. It allows searching using terms but also categories 
+    (entities, or "things, not stings"). You search for the categories with the package.
+    It also comes with some visualization tools.
 License: GPL-3
 Encoding: UTF-8
 LazyData: true
-URL: https://github.com/SoaresAlisson/rtrends
-BugReports: https://github.com/SoaresAlisson/rtrends/issues
-RoxygenNote: 7.3.2
+URL: https://github.com/SoaresAlisson/tidy_gtrends
+BugReports: https://github.com/SoaresAlisson/tidy_gtrends/issues
 Depends: 
     R (>= 3.5)
+Imports: 
+    gtrendsR,
+    httr2,
+    jsonlite,
+    rlang,
+    tibble,
+    xml2
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
+RoxygenNote: 7.3.3

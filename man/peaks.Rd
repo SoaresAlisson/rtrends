@@ -17,6 +17,8 @@ return the peaks of dataframe generated with tidy_interest_over_time, using
 the index of the peak.
 }
 \examples{
+data("data_capuccino")
+pix_IOTime <- data_capuccino |> interest_over_time()
 peaks(pix_IOTime)
 peaks(pix_IOTime, 1)
 }

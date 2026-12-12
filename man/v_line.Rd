@@ -2,7 +2,7 @@
 % Please edit documentation in R/dataviz.R
 \name{v_line}
 \alias{v_line}
-\title{Add vertical line and/or text near it}
+\title{Add vertical line and/or text near it to comment the graph}
 \usage{
 v_line(
   x_data,
