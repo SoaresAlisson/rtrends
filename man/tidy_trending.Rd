@@ -4,11 +4,17 @@
 \alias{tidy_trending}
 \title{Turn the output of trending_now() into a tibble}
 \usage{
-tidy_trending(x)
+tidy_trending(x, tz = NULL)
 }
 \arguments{
 \item{x}{an object returned by
 \code{\link[=trending_now]{trending_now}()}.}
+
+\item{tz}{time zone used to display \code{started}, \code{ended} and
+\code{retrieved_at}, as an Olson name (\code{"America/Sao_Paulo"}).
+\code{NULL} (the default) uses the zone stored in \code{x} by
+\code{trending_now()}, which is \code{"UTC"} unless another one was asked
+for. The instants are not changed, only how they print.}
 }
 \value{
 a \code{\link[tibble:tibble]{tibble}} sorted by

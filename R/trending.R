@@ -503,9 +503,13 @@ validate_trending_payload <- function(payload) {
 #'   It also controls the language of the category names.
 #' @param max_retries maximum number of attempts per source.
 #' @param retry_delay seconds to wait between attempts.
+#' @param tz time zone used to display the timestamps, as an Olson name
+#'   (\code{"America/Sao_Paulo"}). The trending endpoints do not take a time
+#'   zone, so it only affects how \code{started}/\code{ended} are printed by
+#'   \code{\link[=tidy_trending]{tidy_trending}()}; the default keeps UTC.
 #'
 #' @returns a list with the parsed payload. Attributes: \code{geo},
-#'   \code{period}, \code{hours}, \code{lang}, \code{retrieved_at},
+#'   \code{period}, \code{hours}, \code{lang}, \code{tz}, \code{retrieved_at},
 #'   \code{source} (\code{"batchexecute"}, \code{"page"} or \code{"rss"}) and
 #'   \code{categories} (named vector of category ids and names, when available).
 #'
@@ -515,16 +519,19 @@ validate_trending_payload <- function(payload) {
 #'\dontrun{
 #' trending_now(geo = "BR")
 #' trending_now(geo = "US", period = "7d", lang = "en-US")
+#' trending_now(geo = "BR", tz = "America/Sao_Paulo") |> tidy_trending()
 #' }
 trending_now <- function(
   geo = "BR",
   period = c("now", "4h", "48h", "7d"),
   lang = "pt-BR",
   max_retries = 3,
-  retry_delay = 60
+  retry_delay = 60,
+  tz = "UTC"
 ) {
   period <- match.arg(period)
   geo <- check_trending_geo(geo)
+  tz <- tz_name(tz)
   code <- trending_period_code(period)
   hours <- code$hours
 
@@ -600,6 +607,7 @@ trending_now <- function(
     period = period,
     hours = hours,
     lang = lang,
+    tz = tz,
     categories = categories
   )
 }
@@ -607,11 +615,13 @@ trending_now <- function(
 #' Attach the trending metadata and class to a payload
 #' @noRd
 trending_new <- function(payload, source, geo, period, hours, lang,
-                         categories = NULL, retrieved_at = Sys.time()) {
+                         tz = "UTC", categories = NULL,
+                         retrieved_at = Sys.time()) {
   attr(payload, "geo") <- geo
   attr(payload, "period") <- period
   attr(payload, "hours") <- hours
   attr(payload, "lang") <- lang
+  attr(payload, "tz") <- tz
   attr(payload, "retrieved_at") <- retrieved_at
   attr(payload, "source") <- source
   attr(payload, "categories") <- categories
@@ -663,6 +673,11 @@ trending_try <- function(fn, what, validate = TRUE) {
 #'
 #' @param x an object returned by
 #'   \code{\link[=trending_now]{trending_now}()}.
+#' @param tz time zone used to display \code{started}, \code{ended} and
+#'   \code{retrieved_at}, as an Olson name (\code{"America/Sao_Paulo"}).
+#'   \code{NULL} (the default) uses the zone stored in \code{x} by
+#'   \code{trending_now()}, which is \code{"UTC"} unless another one was asked
+#'   for. The instants are not changed, only how they print.
 #'
 #' @returns a \code{\link[tibble:tibble]{tibble}} sorted by
 #'   \code{search_volume}, in descending order.
@@ -672,7 +687,7 @@ trending_try <- function(fn, what, validate = TRUE) {
 #' @examples
 #' data("data_trending_br")
 #' data_trending_br |> tidy_trending()
-tidy_trending <- function(x) {
+tidy_trending <- function(x, tz = NULL) {
   source <- attr(x, "source")
 
   if (is.null(source) || length(source) != 1 || is.na(source)) {
@@ -682,6 +697,12 @@ tidy_trending <- function(x) {
       call. = FALSE
     )
   }
+
+  if (is.null(tz)) {
+    tz <- attr(x, "tz")
+  }
+
+  tz <- tz_name(tz)
 
   rows <- switch(
     source,
@@ -716,8 +737,8 @@ tidy_trending <- function(x) {
     trend = rows$trend,
     search_volume = rows$search_volume,
     search_volume_label = rows$search_volume_label,
-    started = rows$started,
-    ended = rows$ended,
+    started = tz_display(rows$started, tz),
+    ended = tz_display(rows$ended, tz),
     category_id = rows$category_id,
     category = trending_category_name(rows$category_id, categories),
     related_queries = rows$related_queries,
@@ -725,7 +746,7 @@ tidy_trending <- function(x) {
     geo = rep(geo, n),
     period = rep(period, n),
     source = rep(source, n),
-    retrieved_at = rep(retrieved_at, n)
+    retrieved_at = rep(tz_display(retrieved_at, tz), n)
   )
 }
 
@@ -948,6 +969,7 @@ print.trending_now <- function(x, ...) {
   cat("\n  geo:  ", attr(x, "geo"), " | period: ", attr(x, "period"),
       " (", attr(x, "hours"), " hours)", sep = "")
   cat("\n  source: ", source, sep = "")
+  cat("\n  tz: ", if (is.null(attr(x, "tz"))) "UTC" else attr(x, "tz"), sep = "")
   cat("\n  retrieved_at: ", format(attr(x, "retrieved_at")), sep = "")
   cat("\n  use tidy_trending() to get a tibble\n")
 

@@ -8,29 +8,64 @@ search_trend(
   keyword,
   time = "all",
   geo = "all",
-  gprop = "froogle",
+  gprop = c("web", "news", "images", "froogle", "youtube"),
   max_retries = 3,
-  retry_delay = 60,
-  ...
+  retry_delay = c(60, 180, 350, 750),
+  ...,
+  lang = NULL,
+  tz = NULL
 )
 }
 \arguments{
-\item{keyword}{the keyword to be searched}
+\item{keyword}{the keyword(s) to be searched. Up to 5 keywords can be
+compared at once. A Knowledge Graph \emph{mid} from `search_category()`
+(\code{"/m/09702"}, \code{"/g/11tsxv6qs9"}) searches the entity (the
+"thing"), not the string; it is accepted with or without the leading
+slash, because Google only treats the value as a topic when the slash is
+there (without it the value becomes a literal text search).}
 
 \item{time}{the timespan. Default: "all", that is since 2004 until today.}
 
-\item{geo}{the location. Let empty to search in the whole world}
+\item{geo}{the location: a two letter country code (\code{"BR"}), a region
+(\code{"CA-QC"}), a DMA (\code{"US-AL-630"}), or \code{"all"} (the
+default) for the whole world. Up to 5 locations can be combined; keywords
+and locations are paired position by position, and the shorter vector is
+recycled (\code{geo = c("CA", "US")} with one keyword compares the two
+countries, but with two keywords it compares each keyword in one country).}
 
-\item{gprop}{the type of search. Options: web, news, images, froogle, youtube.}
+\item{gprop}{the type of search: \code{"web"} (the default, like
+\code{gtrendsR::gtrends()}), \code{"news"}, \code{"images"},
+\code{"froogle"} (Google Shopping) or \code{"youtube"}. The default used
+to be \code{"froogle"}, which has no series for most topics: a mid like
+\code{"/m/02vhjq"} searches fine on the web but returns no data in
+Shopping.}
 
-\item{retry_delay}{the delay in seconds between retries}
+\item{max_retries}{the maximum number of retries}
 
-\item{max_retries.}{the maximum number of retries}
+\item{retry_delay}{seconds to wait before each retry. A single number is
+used for every retry; a vector is used in order, as a ladder, and the last
+value is repeated when there are more retries than values. The default,
+\code{c(60, 180, 350, 750)}, grows to about twelve minutes, because
+Google's rate limit usually needs minutes to clear. The full ladder is
+only used for the rate limit (HTTP 429): errors that waiting cannot fix,
+like a query with no data, are retried after the shortest wait.}
+
+\item{...}{further arguments for \code{gtrendsR::gtrends()}, like
+\code{category} or \code{low_search_volume}. They are passed as they are.}
+
+\item{lang}{language of the search, like "pt-BR" or "en-US". It is sent to
+Google as \code{hl}, and changes the language of the returned labels.}
+
+\item{tz}{time zone: an Olson name (\code{"America/Sao_Paulo"}) or the
+offset in minutes east of UTC. It is sent to Google as \code{tz} and
+affects how Google buckets the dates of the series. Left as \code{NULL},
+nothing is sent and Google's default is used.}
 }
 \description{
 search for trends in Google or YouTube and get a tibble(datafame).
-If an error occurs, it will try again by default for a maximum of 10 times
-(param max_retries), with interval of 60 seconds (param retry_delay).
+If an error occurs it tries again (3 attempts by default), waiting longer
+each time, because the usual reason for a failure is Google's rate limit
+(HTTP 429). See 'retry_delay' for the waits.
 To a better description of the parameters, check
 https://cran.r-project.org/web/packages/gtrendsR/gtrendsR.pdf
 }
@@ -39,5 +74,9 @@ https://cran.r-project.org/web/packages/gtrendsR/gtrendsR.pdf
 pix <- search_trend("PIX", geo = "BR")
 Search using a time range:
 pix <- search_trend("PIX", geo = "BR", time = "2020-11-10 2025-01-17")
+# in Brazilian Portuguese, bucketed for the Brazilian time zone
+pix <- search_trend("PIX", geo = "BR", lang = "pt-BR", tz = "America/Sao_Paulo")
+# one keyword in two countries
+nhl_ca_us <- search_trend("nhl", geo = c("CA", "US"), gprop = "web")
 }
 }

@@ -9,7 +9,8 @@ trending_now(
   period = c("now", "4h", "48h", "7d"),
   lang = "pt-BR",
   max_retries = 3,
-  retry_delay = 60
+  retry_delay = 60,
+  tz = "UTC"
 )
 }
 \arguments{
@@ -26,10 +27,15 @@ It also controls the language of the category names.}
 \item{max_retries}{maximum number of attempts per source.}
 
 \item{retry_delay}{seconds to wait between attempts.}
+
+\item{tz}{time zone used to display the timestamps, as an Olson name
+(\code{"America/Sao_Paulo"}). The trending endpoints do not take a time
+zone, so it only affects how \code{started}/\code{ended} are printed by
+\code{\link[=tidy_trending]{tidy_trending}()}; the default keeps UTC.}
 }
 \value{
 a list with the parsed payload. Attributes: \code{geo},
-  \code{period}, \code{hours}, \code{lang}, \code{retrieved_at},
+  \code{period}, \code{hours}, \code{lang}, \code{tz}, \code{retrieved_at},
   \code{source} (\code{"batchexecute"}, \code{"page"} or \code{"rss"}) and
   \code{categories} (named vector of category ids and names, when available).
 }
@@ -56,5 +62,6 @@ The function returns the parsed payload, not a tibble. Use
 \dontrun{
 trending_now(geo = "BR")
 trending_now(geo = "US", period = "7d", lang = "en-US")
+trending_now(geo = "BR", tz = "America/Sao_Paulo") |> tidy_trending()
 }
 }

@@ -249,5 +249,71 @@ test_that("print.trending_now() summarises the object", {
 
   expect_true(any(grepl("<trending_now>", output, fixed = TRUE)))
   expect_true(any(grepl("source: page", output, fixed = TRUE)))
+  expect_true(any(grepl("tz: UTC", output, fixed = TRUE)))
   expect_identical(result, data_trending_br)
+})
+
+test_that("tidy_trending() displays in the requested zone without moving instants", {
+  data("data_trending_br", package = "rtrends", envir = environment())
+
+  utc <- tidy_trending(data_trending_br)
+  brt <- tidy_trending(data_trending_br, tz = "America/Sao_Paulo")
+
+  expect_identical(attr(utc$started, "tzone"), "UTC")
+  expect_identical(attr(brt$started, "tzone"), "America/Sao_Paulo")
+  expect_identical(attr(brt$ended, "tzone"), "America/Sao_Paulo")
+  expect_identical(attr(brt$retrieved_at, "tzone"), "America/Sao_Paulo")
+  expect_identical(as.numeric(utc$started), as.numeric(brt$started))
+  expect_identical(as.numeric(utc$retrieved_at), as.numeric(brt$retrieved_at))
+  expect_identical(utc$trend, brt$trend)
+  expect_identical(utc$search_volume, brt$search_volume)
+})
+
+test_that("tidy_trending() rejects a numeric display zone", {
+  data("data_trending_br", package = "rtrends", envir = environment())
+
+  expect_error(
+    tidy_trending(data_trending_br, tz = -180),
+    "must be a time zone name, not a number"
+  )
+  expect_error(
+    tidy_trending(data_trending_br, tz = "Nowhere/City"),
+    "not a known time zone"
+  )
+})
+
+test_that("trending_now() stores the display zone", {
+  payload <- readRDS(fixture("trending_payload.rds"))
+
+  stored <- trending_new(
+    payload = payload,
+    source = "page",
+    geo = "BR",
+    period = "now",
+    hours = 24,
+    lang = "pt-BR",
+    tz = "America/Sao_Paulo"
+  )
+
+  expect_identical(attr(stored, "tz"), "America/Sao_Paulo")
+  expect_identical(
+    attr(tidy_trending(stored)$started, "tzone"),
+    "America/Sao_Paulo"
+  )
+  # the argument still wins over the stored zone
+  expect_identical(
+    attr(tidy_trending(stored, tz = "UTC")$started, "tzone"),
+    "UTC"
+  )
+})
+
+test_that("trending_now() validates the time zone before any request", {
+  expect_error(
+    trending_now(geo = "BR", tz = "Nowhere/City"),
+    "not a known time zone"
+  )
+  expect_error(
+    trending_now(geo = "BR", tz = -180),
+    "must be a time zone name, not a number"
+  )
 })
