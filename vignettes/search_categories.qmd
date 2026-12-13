@@ -1,0 +1,71 @@
+---
+title: "Search using categories"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(rtrends)
+```
+
+It is possible to search using strings, but also search using categories: you search by "things, not strings". Searching by categories allows capture orthographic variations of the same term, as well as translations of the term into different languages.
+
+It searches for categories without the need of an API key.
+The categories follows the Google Knowledge Graph ID and returns mid (Machine ID).
+
+```{r}
+#| label: search-category
+#| eval: false
+# live API call — run it in your console to get fresh results
+category <- search_category("capuccino")
+category
+```
+
+```{r}
+#| label: search-category-mock
+#| echo: false
+# result captured from Google, shown statically (no API call here)
+category <- tibble::tribble(
+  ~type              , ~mid            , ~title                                            ,
+  "Bebida"           , "/m/09702"      , "Cappuccino"                                      ,
+  "Assunto"          , "/g/11zy1cvn9y" , "Bala Cappuccino Kopiko"                          ,
+  "Assunto"          , "/g/11p387yt6n" , "BioTechUSA Biotech USA Biotech Hyper Mass 5000g" ,
+  "Rapper alemão"    , "/m/01p01c4"    , "Capuccino"                                       ,
+  "Telefone celular" , "/g/11np_j1wgh" , "1 PPG16-04 Capuccino Interior Paint with Primer"
+)
+category
+```
+
+The `mid` (Machine ID) is an **output** of `search_category()`: it is the "thing" you use as the `keyword` of `search_trend()`, not an input of `search_category()`.
+
+```{r}
+#| label: search-with-category
+#| eval: false
+# the mid is what you search: the entity ("thing"), not the string
+
+search_trend(category$mid[1], geo = "BR")
+```
+
+```{r}
+#| label: search-with-category-mock
+#| echo: false
+# what search_trend() returns for an entity ("/m/09702" above), shown as an
+# example from the sample data (no API call here)
+data("data_capuccino")
+data_capuccino |> interest_over_time()
+```
+
+The leading slash of the `mid` matters to Google: `/m/09702` is read as an
+entity (the topic), while `m/09702` would be read as a literal search for that
+text. To make that hard to get wrong, `search_trend()` accepts either form and
+adds the slash back:
+
+```{r}
+#| label: search-mid-variants
+#| eval: false
+# live API call — run it in your console; both calls return the same
+# object as the search shown above
+search_trend("m/09702", geo = "BR") # sent as "/m/09702"
+search_trend("/m/09702", geo = "BR") # same search
+```
+

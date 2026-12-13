@@ -162,7 +162,9 @@ search_trend_gprop <- function(gprop) {
     stop(
       "'gprop' must be one of: ",
       paste0("\"", choices, "\"", collapse = ", "),
-      ". Got: \"", paste(gprop, collapse = ", "), "\".",
+      ". Got: \"",
+      paste(gprop, collapse = ", "),
+      "\".",
       call. = FALSE
     )
   }
@@ -521,6 +523,21 @@ interest_by_city <- function(search_list) {
   }
 }
 
+#' normalize hits
+#'
+#' @example
+#' data_capuccino['interest_by_country'][[1]] |> dplyr::mutate(hits = normalize_hits(hits) )
+#'
+#' @noRd
+normalize_hits <- function(df) {
+  # df <- data_capuccino['interest_by_country']
+  # df |>
+  #   dplyr::mutate(hits = stringr::str_replace(hits, "\\<", "-")) |>
+  #   dplyr::mutate(hits = as.numeric(hits))
+  df |>
+    stringr::str_replace("\\<", "-") |>
+    as.numeric()
+}
 
 #' interest_by_country in tibble
 #'
@@ -535,11 +552,12 @@ interest_by_city <- function(search_list) {
 #' data("data_capuccino") # loading an exemple of data returned from search_trend()
 #' data_capuccino |> interest_by_country()
 interest_by_country <- function(search_list) {
-  item_name = "interest_by_country"
+  item_name <- "interest_by_country"
 
   if (!is_item_empty(search_list, item_name)) {
     search_list[[item_name]] |>
-      dplyr::mutate(hits = as.numeric(hits)) |>
+      dplyr::mutate(hits = normalize_hits(hits)) |>
+      # dplyr::mutate(hits = as.numeric(hits)) |>
       tibble::as_tibble() |>
       dplyr::arrange(-hits)
   } else {
@@ -562,7 +580,8 @@ interest_by_dma <- function(search_list) {
   if (!is_item_empty(search_list, item_name)) {
     # if(! is.null( search_list[[item_name]] ) ){
     search_list[[item_name]] |>
-      dplyr::mutate(hits = as.numeric(hits)) |>
+      # dplyr::mutate(hits = as.numeric(hits)) |>
+      dplyr::mutate(hits = normalize_hits(hits)) |>
       tibble::as_tibble() |>
       dplyr::arrange(-hits)
   } else {

@@ -1,0 +1,33 @@
+---
+title: "Plotting the data"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(rtrends)
+```
+
+The package rtrends also comes with a function to plot the data. They are all ggplot based, making it easier to customize using grammar of graphics.
+
+```{r}
+#| label: plot-g-line
+data("data_capuccino")
+data_capuccino |> interest_over_time() |> g_line()
+```
+
+With more parameters and customizations with ggplot2
+
+```{r}
+#| label: plot-g-line-2
+
+data_capuccino |>
+  interest_over_time() |>
+  g_line(color = "darkblue", line_size = 2, dot_size = 2.5, alpha = 0.3) +
+  # using normal ggplot functions
+  ggplot2::labs(
+    title = 'Searches in Google for "Capuccino"',
+    x = "Years",
+    y = "Hits: Relative Values (0 to 100)"
+  )
+```

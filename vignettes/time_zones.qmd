@@ -1,0 +1,69 @@
+---
+title: "Time zones"
+---
+
+Searches accept a language and a time zone, both sent to Google. The time zone
+is an Olson name, the same names R uses; `OlsonNames()` lists them.
+
+```{r}
+#| label: olson
+library(rtrends)
+
+OlsonNames() |>
+  # restricting the total amount of results just to be displayed here in example
+  head(10)
+
+# filtering by the name
+grep(OlsonNames(), pattern = "ame.*Sao", ignore.case = TRUE, value = TRUE)
+```
+Now we have the name of the time zone to be used.
+
+<!-- search_trend("PIX", geo = "BR", lang = "pt-BR", tz = "America/Sao_Paulo") -->
+
+```{r}
+#| label: search-tz
+#| eval: false
+# live API call — run it in your console to get fresh results
+# in Brazilian Portuguese, bucketed for the Brazilian time zone
+
+search_category("capuccino", tz = "America/Sao_Paulo")
+```
+
+```{r}
+#| label: search-tz-mock
+#| echo: false
+# result of search_category("capuccino", lang = "pt-BR") captured from Google
+# (no API call here); note the labels localised by lang ("Bebida", "Assunto")
+category <- tibble::tribble(
+  ~type              , ~mid            , ~title                                            ,
+  "Bebida"           , "/m/09702"      , "Cappuccino"                                      ,
+  "Assunto"          , "/g/11zy1cvn9y" , "Bala Cappuccino Kopiko"                          ,
+  "Assunto"          , "/g/11p387yt6n" , "BioTechUSA Biotech USA Biotech Hyper Mass 5000g" ,
+  "Rapper alemão"    , "/m/01p01c4"    , "Capuccino"                                       ,
+  "Telefone celular" , "/g/11np_j1wgh" , "1 PPG16-04 Capuccino Interior Paint with Primer"
+)
+
+category
+```
+
+A name is safer than a number: Google's `tz` is a fixed offset in minutes east
+of UTC (Brazil is `-180`, so it is easy to get the sign wrong), while a name
+follows the daylight saving rules of the zone. Numbers are still accepted.
+
+Trending searches are not requested with a time zone, but they accept one for
+showing the dates in local time:
+
+```{r}
+#| label: trending-tz-false
+#| eval: false
+# live API call — run it in your console to get fresh results
+data_trending_br <- trending_now(tz = "America/Sao_Paulo")
+
+data_trending_br |> tidy_trending(tz = "America/Sao_Paulo")
+```
+```{r}
+#| label: trending-tz-mock
+#| echo: false
+data("data_trending_br") # an example of output from trending_now()
+data_trending_br |> tidy_trending()
+```

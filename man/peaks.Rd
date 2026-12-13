@@ -9,7 +9,7 @@ peaks(DF, idx = NA)
 \arguments{
 \item{DF}{dataframe generated with tidy_interest_over_time}
 
-\item{idx}{index of peaks. E.g. idx = 1 returns the first peak, idx = 2 
+\item{idx}{index of peaks. E.g. idx = 1 returns the first peak, idx = 2
 returns the second peak, etc.}
 }
 \description{

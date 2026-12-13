@@ -1,0 +1,60 @@
+---
+title: "First steps: rtrends package"
+date: today
+---
+
+After installing the package:
+
+```{r}
+#| label: load
+library(rtrends)
+```
+
+Make a search
+
+```{r}
+#| label: search
+#| eval: false
+# live API call — run it in your console to get fresh results
+data_capuccino <- search_trend("capuccino", geo = "BR")
+```
+
+```{r}
+#| label: search-mock
+#| echo: false
+# result displayed from the sample data shipped with the package (no API call):
+# search_trend() returns an object like this data_capuccino example
+# (here for the keyword "capuccino", since that is the saved sample)
+data("data_capuccino")
+```
+```{r}
+#| label: data_capuccino_view
+# result displayed from the sample data shipped with the package (no API call):
+# search_trend() returns an object like this data_capuccino example
+# (here for the keyword "capuccino", since that is the saved sample)
+typeof(data_capuccino)
+data_capuccino |> interest_over_time()
+```
+
+If the request fails, `search_trend()` retries and names the real cause:
+Google Trends limits how many requests it accepts and answers the rest with
+`429`, which `gtrendsR` reports as `widget$status_code == 200 is not TRUE`.
+The waits grow between attempts, because a rate limit needs minutes to clear:
+the default ladder is 1 min, 3 min, about 6 min and about 12 min.
+
+```{r}
+#| label: retry-ladder
+#| eval: false
+# live API call — run it in your console to get fresh results;
+# when the search succeeds, the result is the same object as above
+# the default ladder: c(60, 180, 350, 750), the last value repeated
+search_trend("PIX", geo = "BR", max_retries = 4)
+
+# a flat wait, or your own ladder
+search_trend("PIX", geo = "BR", retry_delay = 90)
+search_trend("PIX", geo = "BR", retry_delay = c(60, 300))
+```
+
+ISO3166-2 country code
+
+The next chapters cover time zones, searching by keywords and by categories, plotting the data, and trending searches.
