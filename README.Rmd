@@ -18,47 +18,47 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 <!-- badges: end -->
 
-The package {rtrends} returns aggregated data from user searches in Google and
-YouTube. The goal of rtrends is to capture data from Google Trends and
-return it in tibble format, ready to use. It relies on
-[gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that
-returns all data as pure text. The package rtrends makes life a little easier,
+The package {rtrends} returns aggregated data from user searches in Google and YouTube. The goal of rtrends is to capture data from Google Trends and return it in tibble format, ready to use. It relies on [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that
+returns all data as pure text. The package rtrends makes life a little easier, 
 <!-- repeating the search in case of error, and  -->
 doing some of the post processing.
-Rrend format the integers anda dates so is ready to use, in
-tibble instead of traditional data frame. It also comes with some
-visualization tools, all based in ggplot2, so the user can customize it further.
+Rrends transform text columns into proper data type (integers and dates) 
+so is ready to use in
+tibble instead of traditional data frame. 
+It also comes with some
+ggplot2 based
+visualization tools, so the user can customize it further.
 
 ## Installation
 
-We will install development versions of the gtrendsR packages, instead
-of the CRAN version, since the first has some bug fixes. To do so, we
-can use at least two packages: `pak` or `devtools`. We advise to use
-pak, but devtools also works.
+We will install development versions of the gtrendsR packages, instead of the CRAN version, since the first has some bug fixes. To do so, we can use at least two packages: `pak` or `devtools`. We advise to use pak, but devtools also works.
 
-First, install gtrendsR. We strongly recommend to use the development
-version instead of that from CRAN. If you want to install the CRAN
+First, install gtrendsR. We strongly recommend to use the development version instead of that from CRAN. If you want to install the CRAN
 version anyway, use:
 
-```{r pak grtends, eval =F}
+```{r pak grtends, eval=FALSE}
 # check if pak is already installed. If note, install it
-if (!require('pak')) install.packages('pak')
+if (!require('pak')) {
+  install.packages('pak')
+}
 # and then install the desired package
 pak::pkg_install("PMassicotte/gtrendsR")
 ```
 
 And to install the development version
 
-```{r devtools grtends, eval =F}
+```{r devtools grtends, eval=FALSE}
 # check if pak is already installed. If note, install it
-if (!require('devtools')) install.packages('devtools')
+if (!require('devtools')) {
+  install.packages('devtools')
+}
 # and then install the desired package
 devtools::install_github("PMassicotte/gtrendsR")
 ```
 
 Option 1: install using [{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
 
-```{r pak rtrends, eval =F}
+```{r pak rtrends, eval=FALSE}
 pak::pkg_install("SoaresAlisson/rtrends")
 ```
 
@@ -75,20 +75,35 @@ devtools::install_github("SoaresAlisson/rtrends")
 
 ```{r example, eval = FALSE}
 library(rtrends)
-## basic example code
 ```
 
 Searching for the keyword
 
-```{r, eval=FALSE }
+```{r search, eval=FALSE}
+# live API call — run it in your console to get fresh results
 trend <- search_trend("capuccino")
+trenv
+```
+
+```{r search mock, echo=FALSE, eval=TRUE}
+# result displayed from the sample data shipped with the package (no API call):
+# data_capuccino is a saved output of search_trend("capuccino")
+data("data_capuccino")
+data_capuccino |> interest_over_time()
 ```
 
 Retrieving the trending searches of a country
 
-```{r trending, eval=FALSE }
+```{r trending, eval=FALSE}
+# live API call — run it in your console to get fresh results
 trending_now(geo = "BR") |>
   tidy_trending()
+```
+
+```{r trending mock, echo=FALSE, eval=TRUE}
+# result displayed from the sample data shipped with the package (no API call)
+data("data_trending_br")
+data_trending_br |> tidy_trending()
 ```
 
 <!-- Dados do youtube -->
@@ -96,9 +111,9 @@ trending_now(geo = "BR") |>
 <!-- - 12/05/2022 -->
 <!-- - 10/01/2023 -->
 
-Check the vignettes of the package
+Check the vignettes of the package for more details: [link](https://soaresalisson.github.io/rtrends/)
 
-## similar projects
+## Similar projects
 
 - [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/). "An interface for retrieving and displaying the information returned online by Google Trends is provided."
 - [trendyy](https://cran.r-project.org/web/packages/trendyy/index.html)."trendyy is a package to provide a tidy interface to the gtrendsR package". Is a very similar package to the rtrends, that I only discovered after rtrends was in a very advanced stage. But rtrends has many extra feartures, like search for categories, repeated search in case of non response from server, easy find of peak dates and some visualization tools.

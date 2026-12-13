@@ -1,0 +1,51 @@
+---
+title: "Search using keywords"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(rtrends)
+```
+
+```{r}
+#| label: search-keyword
+#| eval: false
+# live API call — run it in your console to get fresh results
+data_capuccino <- search_trend("capuccino")
+```
+
+```{r}
+#| label: search-keyword-mock
+#| echo: false
+# the structure of what search_trend() returns, shown from the sample data
+# bundled with the package (no API call here); the next section inspects
+# each item of this object
+# loading the sample data
+data("data_capuccino")
+```
+```{r}
+#| label: search-keyword-preview
+#| echo: false
+# the structure of what search_trend() returns, shown from the sample data
+# bundled with the package (no API call here);
+
+typeof(data_capuccino)
+
+# overview of the list object returned
+str(data_capuccino, max.level = 1)
+```
+
+Looking the items of the sample data (list object). The function names are exactly the same as the list items from search_trend()
+
+```{r}
+#| label: data-capuccino-inspect-items
+data_capuccino |> interest_over_time()
+data_capuccino |> interest_by_country()
+data_capuccino |> interest_by_dma()
+data_capuccino |> interest_by_city()
+data_capuccino |> related_topics()
+data_capuccino |> related_queries()
+data_capuccino |> interest_by_region()
+data_capuccino |> interest_by_region(clean = TRUE)
+```

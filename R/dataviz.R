@@ -11,14 +11,31 @@ g_bar <- function(DF, color = "purple", alpha = 0.5) {
     # dplyr::mutate(year = lubridate::year(date) |> as.character()) |>
     # tidyr::pivot_wider(names_from = "keyword", values_from = "hits") |>
     # ggplot2::ggplot(aes(x = date, y = hits, fill = year)) +
-    ggplot2::ggplot(ggplot2::aes(x = date, y = hits, color = color, alpha = alpha)) +
+    ggplot2::ggplot(ggplot2::aes(
+      x = date,
+      y = hits,
+      color = color,
+      alpha = alpha
+    )) +
     ggplot2::geom_col() +
     # geom_text(aes(label = Wielki.Reset), vjust = -0.5, size = 3) +
     # ggplot2::labs(x = "", y = "", size = "", fill = "Year", title = 'Google Trends data') +
-    ggplot2::labs(x = "date", y = "hits", size = "", title = "Google Trends data") +
+    ggplot2::labs(
+      x = "date",
+      y = "hits",
+      size = "",
+      title = "Google Trends data"
+    ) +
     ggplot2::theme(
       legend.key = element_blank(),
-      axis.text.x = element_text(colour = "black", size = 10, face = "bold", angle = 90, vjust = 0.3, hjust = 1),
+      axis.text.x = element_text(
+        colour = "black",
+        size = 10,
+        face = "bold",
+        angle = 90,
+        vjust = 0.3,
+        hjust = 1
+      ),
       axis.text.y = element_text(colour = "black", face = "bold", size = 11),
       legend.position = "bottom"
     )
@@ -43,22 +60,39 @@ g_bar <- function(DF, color = "purple", alpha = 0.5) {
 #'
 #'
 #' @export
-v_line <- function(x_data, color = "red", alpha = 0.9,
-                   lab_txt = "", angle_txt = 0, size = 8,
-                   alpha_txt = 0.7,
-                   y_dist = 40, x_dist = 20,
-                   add_line = FALSE,
-                   linetype = c("dotted", "dashed")[1]) {
+v_line <- function(
+  x_data,
+  color = "red",
+  alpha = 0.9,
+  lab_txt = "",
+  angle_txt = 0,
+  size = 8,
+  alpha_txt = 0.7,
+  y_dist = 40,
+  x_dist = 20,
+  add_line = FALSE,
+  linetype = c("dotted", "dashed")[1]
+) {
   list(
-    ggplot2::annotate("text",
-      x = (as.Date(x_data) + x_dist), y = y_dist,
-      label = lab_txt, angle = angle_txt, size = size, color = color, alpha = alpha_txt
+    ggplot2::annotate(
+      "text",
+      x = (as.Date(x_data) + x_dist),
+      y = y_dist,
+      label = lab_txt,
+      angle = angle_txt,
+      size = size,
+      color = color,
+      alpha = alpha_txt
     ),
     if (add_line) {
       ggplot2::geom_segment(
-        x = as.Date(x_data), ggplot2::aes(
-          y = 0, yend = 100, alpha = 0.9
-        ), color = color,
+        x = as.Date(x_data),
+        ggplot2::aes(
+          y = 0,
+          yend = 100,
+          alpha = 0.9
+        ),
+        color = color,
         linetype = linetype
       )
     }
@@ -85,7 +119,6 @@ v_line <- function(x_data, color = "red", alpha = 0.9,
 #   }
 # }
 
-
 # TODO, usar o DF date_column ao inves de min e max date
 #' generate date sequence to use with geom_rect
 #'
@@ -95,11 +128,15 @@ v_line <- function(x_data, color = "red", alpha = 0.9,
 #'
 #' @export
 #'
-date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
-                     date_col = "date", first_date = NA, last_date = NA) {
-  if (
-    any(class(DF) %in% c("tbl_df", "tbl", "data.frame"))
-  ) {
+date_seq <- function(
+  DF = NA,
+  seq_by = "month",
+  color = "ligthgrey",
+  date_col = "date",
+  first_date = NA,
+  last_date = NA
+) {
+  if (any(class(DF) %in% c("tbl_df", "tbl", "data.frame"))) {
     # Define the start and end dates
     date_vec <- DF[date_col] |> unlist()
     start_date <- min(date_vec, na.rm = TRUE)
@@ -107,13 +144,17 @@ date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
     last_date <- max(date_vec, na.rm = TRUE)
   }
 
-
   # Generate a sequence of dates with all first days of months between the start and end months
   # date_sequence <- seq(from = start_month, to = end_month, by = seq_by)
   # date_sequence <- seq(from = start_date, to = last_date, by = seq_by)
-  date_sequence <- seq(from = as.Date(start_date), to = as.Date(last_date), by = seq_by)
+  date_sequence <- seq(
+    from = as.Date(start_date),
+    to = as.Date(last_date),
+    by = seq_by
+  )
 
-  df <- data.frame(date_sequence) |> dplyr::mutate(id = row_number(), is_pair = (id %% 2 == 0))
+  df <- data.frame(date_sequence) |>
+    dplyr::mutate(id = row_number(), is_pair = (id %% 2 == 0))
   pair_seq <- df |>
     dplyr::filter(is_pair) |>
     dplyr::pull(date_sequence)
@@ -141,9 +182,9 @@ date_seq <- function(DF = NA, seq_by = "month", color = "ligthgrey",
 #' @description
 #' return the peaks of dataframe generated with tidy_interest_over_time, using
 #' the index of the peak.
-#' 
+#'
 #' @param DF dataframe generated with tidy_interest_over_time
-#' @param idx index of peaks. E.g. idx = 1 returns the first peak, idx = 2 
+#' @param idx index of peaks. E.g. idx = 1 returns the first peak, idx = 2
 #' returns the second peak, etc.
 #'
 #' @export
@@ -177,17 +218,22 @@ peaks <- function(DF, idx = NA) {
 #' @export
 geom_bg_dates <- function(date_df, alpha = 0.15, fill = "lightgrey") {
   ggplot2::geom_rect(
-    data = date_df, ggplot2::aes(
-      xmin = xmin, xmax = xmax,
-      ymin = ymin, ymax = ymax, fill = fill
+    data = date_df,
+    ggplot2::aes(
+      xmin = xmin,
+      xmax = xmax,
+      ymin = ymin,
+      ymax = ymax,
+      fill = fill
     ),
-    alpha = alpha, inherit.aes = FALSE,
+    alpha = alpha,
+    inherit.aes = FALSE,
     show.legend = FALSE
   )
 }
 
 #' Plot line and dots time series
-#' 
+#'
 #' @description
 #' plot line and dots time series
 #'
@@ -198,16 +244,21 @@ geom_bg_dates <- function(date_df, alpha = 0.15, fill = "lightgrey") {
 #' @param alpha transparency. Default: 0.6
 #'
 #' @export
-#' 
+#'
 #' @examples
 #' data_capuccino |> interest_over_time() |> g_line()
-g_line <- function(df, color = "purple4", line_size = 1, dot_size = 1.5, alpha = 0.6) {
-
+g_line <- function(
+  df,
+  color = "purple4",
+  line_size = 1,
+  dot_size = 1.5,
+  alpha = 0.6
+) {
   years <- lubridate::year(df$date)
   x_min <- as.Date(c("2021-01-01", "2023-01-01", "2025-01-01"))
   color_vec <- rep("lightgray", length(x_min))
 
-# Define periods to highlight
+  # Define periods to highlight
   highlight_periods <- data.frame(
     # xmin = as.Date(c('2023-03-01', '2023-07-01')),
     xmin = x_min,
@@ -220,34 +271,39 @@ g_line <- function(df, color = "purple4", line_size = 1, dot_size = 1.5, alpha =
   )
 
   df |>
-    ggplot2::ggplot(ggplot2::aes(x = date, y = hits), fill = keyword) +
-    ggplot2::geom_line(alpha = alpha , size = line_size, color = color) +
-    ggplot2::geom_point(alpha = alpha , size = dot_size , color = color) +
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits, fill = keyword)) +
+    ggplot2::geom_line(alpha = alpha, linewidth = line_size, color = color) +
+    ggplot2::geom_point(alpha = alpha, size = dot_size, color = color) +
     ggplot2::geom_rect(
-      data = highlight_periods, ggplot2::aes(
-        xmin = xmin, xmax = xmax,
-        ymin = ymin, ymax = ymax, fill = fill
+      data = highlight_periods,
+      ggplot2::aes(
+        xmin = xmin,
+        xmax = xmax,
+        ymin = ymin,
+        ymax = ymax,
+        fill = fill
       ),
-      alpha = 0.15, inherit.aes = FALSE, na.rm = TRUE
+      alpha = 0.15,
+      inherit.aes = FALSE,
+      na.rm = TRUE
     ) +
     # scale_fill_manual(values = c("lightblue", "lightgreen")) +
     ggplot2::scale_fill_manual(values = color_vec) +
     ggplot2::theme_minimal() +
     ggplot2::theme(legend.position = "none")
-
 }
 
 #' Plot line and dots time series
 #'
 #' @description
 #' plot line and dots time series, as outputed by interest_over_time()
-#' 
+#'
 #' @param DF dataframe
 #' @param line_size line size. Default: 1.7
 #' @param dot_size dot size. Default: 2.5
 #' @param alpha transparency. Default: 1.3
 #' @export
-#' 
+#'
 #' @examples
 #' data_capuccino |> interest_over_time() |> g_lines()
 g_lines <- function(DF, line_size = 1.7, dot_size = 2.5, alpha = 1.3) {
@@ -257,36 +313,47 @@ g_lines <- function(DF, line_size = 1.7, dot_size = 2.5, alpha = 1.3) {
   }
 
   # Background stripes by date. TODO
-    dates <- DF$date
-    min_date <- min(dates)
-    # lubridate::year(min_date)
-    max_date <- max(dates)
-    # years <- lubridate::year()
-    x_min <- as.Date(c("2025-01-01", "2025-02-01", "2025-03-01"))
-    color_vec <- rep("lightgray", length(x_min))
+  dates <- DF$date
+  min_date <- min(dates)
+  # lubridate::year(min_date)
+  max_date <- max(dates)
+  # years <- lubridate::year()
+  x_min <- as.Date(c("2025-01-01", "2025-02-01", "2025-03-01"))
+  color_vec <- rep("lightgray", length(x_min))
 
-    # Define periods to highlight
-    highlight_periods <- data.frame(
-      xmin = x_min,
-      xmax = as.Date(c("2025-01-01", "2025-01-01", max(DF$date))),
-      ymin = 0,
-      ymax = 100,
-      fill = color_vec)
+  # Define periods to highlight
+  highlight_periods <- data.frame(
+    xmin = x_min,
+    xmax = as.Date(c("2025-01-01", "2025-01-01", max(DF$date))),
+    ymin = 0,
+    ymax = 100,
+    fill = color_vec
+  )
 
   # column title = "title" or "keyword"
-  col_title <- ifelse("title" %in% colnames(DF), "title", "keyword") 
+  col_title <- ifelse("title" %in% colnames(DF), "title", "keyword")
 
   DF |>
     dplyr::mutate(
-      col_title = !!rlang::ensym(col_title)) |> 
-    ggplot2::ggplot(ggplot2::aes(x = date, y = hits )) +
-    ggplot2::geom_line(alpha = alpha , size = line_size, ggplot2::aes(color= col_title ))+
+      col_title = !!rlang::ensym(col_title)
+    ) |>
+    # ggplot2::ggplot(ggplot2::aes(x = date, y = hits)) +
+    ggplot2::ggplot(ggplot2::aes(x = date, y = hits, fill = keyword)) +
+    ggplot2::geom_line(
+      alpha = alpha,
+      linewidth = line_size,
+      ggplot2::aes(color = col_title)
+    ) +
     # ggplot2::geom_line(alpha = alpha , size = line_size, color= title )+
     # ggplot2::geom_line(alpha = alpha , size = line_size)
     # ggplot2::geom_line(alpha = alpha , size = line_size, fill = DF$keyword) +
-    ggplot2::geom_point(alpha = alpha , size = dot_size , ggplot2::aes(color= col_title )) +
+    ggplot2::geom_point(
+      alpha = alpha,
+      size = dot_size,
+      ggplot2::aes(color = col_title)
+    ) +
     # ggplot2::geom_point(alpha = alpha , size = dot_size) +
-    # ggplot2::geom_rect( data = highlight_periods, 
+    # ggplot2::geom_rect( data = highlight_periods,
     #   ggplot2::aes(
     #   xmin = xmin, xmax = xmax,
     #   ymin = ymin, ymax = ymax, fill = fill),
@@ -297,8 +364,8 @@ g_lines <- function(DF, line_size = 1.7, dot_size = 2.5, alpha = 1.3) {
     # ggplot2::scale_color_manual("o ") +
     ggplot2::theme_minimal() +
     # ggplot2::theme(legend.position = "none")
-    ggplot2::theme(legend.position = "top", 
-      legend.title = ggplot2::element_blank()) 
+    ggplot2::theme(
+      legend.position = "top",
+      legend.title = ggplot2::element_blank()
+    )
 }
-
-

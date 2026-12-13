@@ -1,0 +1,46 @@
+---
+title: "Trending topics"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(rtrends)
+```
+
+Besides searching for a term, you can ask what Google is showing as trending in a country.
+A live search, for the last 24 hours (the default window):
+`trending_now()` fetches the data and `tidy_trending()` turns it into a tibble.
+
+```{r}
+#| label: trending-sample-false
+#| eval: false
+# live API call — run it in your console to get fresh results
+data_trending_br <- trending_now()
+```
+```{r}
+#| label: trending-sample
+#| echo: false
+data("data_trending_br") # an example of output from trending_now()
+```
+```{r}
+#| label: trending-sample-str
+# live API call — run it in your console to get fresh results
+trending <- data_trending_br |> tidy_trending()
+# getting column names
+names(trending)
+
+# Viewing the tibble
+trending
+```
+
+
+
+```{r}
+#| label: trending-live-mock
+# result displayed from the sample data shipped with the package (no API call)
+trending |> dplyr::select(trend, search_volume, category)
+
+# Counting each category
+trending |> dplyr::count(category, sort = TRUE)
+```

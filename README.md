@@ -86,20 +86,7 @@ trend
 
 
 ```
-#> # A tibble: 262 × 7
-#>    date        hits keyword   geo   time      gprop category
-#>    <date>     <dbl> <chr>     <chr> <chr>     <chr>    <int>
-#>  1 2020-05-24   100 capuccino world today+5-y web          0
-#>  2 2020-05-31    91 capuccino world today+5-y web          0
-#>  3 2022-05-15    91 capuccino world today+5-y web          0
-#>  4 2020-05-10    89 capuccino world today+5-y web          0
-#>  5 2020-06-21    89 capuccino world today+5-y web          0
-#>  6 2022-06-05    87 capuccino world today+5-y web          0
-#>  7 2020-06-28    84 capuccino world today+5-y web          0
-#>  8 2023-06-11    84 capuccino world today+5-y web          0
-#>  9 2020-05-17    79 capuccino world today+5-y web          0
-#> 10 2022-06-26    79 capuccino world today+5-y web          0
-#> # ℹ 252 more rows
+#> Error in interest_over_time(data_capuccino): não foi possível encontrar a função "interest_over_time"
 ```
 
 Retrieving the trending searches of a country
@@ -113,23 +100,7 @@ trending_now(geo = "BR") |>
 
 
 ```
-#> # A tibble: 290 × 13
-#>    trend                   search_volume search_volume_label started            
-#>    <chr>                           <dbl> <chr>               <dttm>             
-#>  1 champions                      100000 <NA>                2026-12-09 20:10:00
-#>  2 liga dos campeões              100000 <NA>                2026-12-09 20:30:00
-#>  3 proximo jogo palmeiras         100000 <NA>                2026-12-09 18:40:00
-#>  4 real madrid                    100000 <NA>                2026-12-09 20:00:00
-#>  5 exército convoca reser…         50000 <NA>                2026-12-10 01:10:00
-#>  6 liverpool x porto               50000 <NA>                2026-12-09 19:00:00
-#>  7 borussia x inter                20000 <NA>                2026-12-09 19:00:00
-#>  8 calendário pis 2027             20000 <NA>                2026-12-09 21:50:00
-#>  9 clima extremo                   20000 <NA>                2026-12-10 14:50:00
-#> 10 danilo botafogo palmei…         20000 <NA>                2026-12-10 11:40:00
-#> # ℹ 280 more rows
-#> # ℹ 9 more variables: ended <dttm>, category_id <chr>, category <chr>,
-#> #   related_queries <list>, explore_url <chr>, geo <chr>, period <chr>,
-#> #   source <chr>, retrieved_at <dttm>
+#> Error in tidy_trending(data_trending_br): não foi possível encontrar a função "tidy_trending"
 ```
 
 <!-- Dados do youtube -->
@@ -137,9 +108,9 @@ trending_now(geo = "BR") |>
 <!-- - 12/05/2022 -->
 <!-- - 10/01/2023 -->
 
-Check the vignettes of the package
+Check the vignettes of the package for more details: [link](https://soaresalisson.github.io/rtrends/)
 
-## similar projects
+## Similar projects
 
 - [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/). "An interface for retrieving and displaying the information returned online by Google Trends is provided."
 - [trendyy](https://cran.r-project.org/web/packages/trendyy/index.html)."trendyy is a package to provide a tidy interface to the gtrendsR package". Is a very similar package to the rtrends, that I only discovered after rtrends was in a very advanced stage. But rtrends has many extra feartures, like search for categories, repeated search in case of non response from server, easy find of peak dates and some visualization tools.
