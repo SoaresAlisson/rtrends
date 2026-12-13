@@ -1,0 +1,122 @@
+# rtrends
+
+The package {rtrends} returns aggregated data from user searches in
+Google and YouTube. The goal of rtrends is to capture data from Google
+Trends and return it in tibble format, ready to use. It relies on
+[gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/), that
+returns all data as pure text. The package rtrends makes life a little
+easier, doing some of the post processing. Rrends transform text columns
+into proper data type (integers and dates) so is ready to use in tibble
+instead of traditional data frame. It also comes with some ggplot2 based
+visualization tools, so the user can customize it further.
+
+## Installation
+
+We will install development versions of the gtrendsR packages, instead
+of the CRAN version, since the first has some bug fixes. To do so, we
+can use at least two packages: `pak` or `devtools`. We advise to use
+pak, but devtools also works.
+
+First, install gtrendsR. We strongly recommend to use the development
+version instead of that from CRAN. If you want to install the CRAN
+version anyway, use:
+
+``` r
+# check if pak is already installed. If note, install it
+if (!require('pak')) {
+  install.packages('pak')
+}
+# and then install the desired package
+pak::pkg_install("PMassicotte/gtrendsR")
+```
+
+And to install the development version
+
+``` r
+# check if pak is already installed. If note, install it
+if (!require('devtools')) {
+  install.packages('devtools')
+}
+# and then install the desired package
+devtools::install_github("PMassicotte/gtrendsR")
+```
+
+Option 1: install using
+[{pak}](https://pak.r-lib.org/reference/pkg_install.html) package
+
+``` r
+pak::pkg_install("SoaresAlisson/rtrends")
+```
+
+Option 2: using
+[devtools](https://devtools.r-lib.org/reference/install.html)
+
+``` r
+# if not installed yet, install devtools first
+# install.packages("devtools")
+# and then install the desired package
+devtools::install_github("SoaresAlisson/rtrends")
+```
+
+## Example
+
+``` r
+library(rtrends)
+```
+
+Searching for the keyword
+
+``` r
+# live API call — run it in your console to get fresh results
+trend <- search_trend("capuccino")
+trend
+```
+
+    #> Error in interest_over_time(data_capuccino): não foi possível encontrar a função "interest_over_time"
+
+Retrieving the trending searches of a country
+
+``` r
+# live API call — run it in your console to get fresh results
+trending_now(geo = "BR") |>
+  tidy_trending()
+```
+
+    #> Error in tidy_trending(data_trending_br): não foi possível encontrar a função "tidy_trending"
+
+Check the vignettes of the package for more details:
+[link](https://soaresalisson.github.io/rtrends/)
+
+## Similar projects
+
+- [gtrendsR](https://cran.r-project.org/web/packages/gtrendsR/). “An
+  interface for retrieving and displaying the information returned
+  online by Google Trends is provided.”
+- [trendyy](https://cran.r-project.org/web/packages/trendyy/index.html).”trendyy
+  is a package to provide a tidy interface to the gtrendsR package”. Is
+  a very similar package to the rtrends, that I only discovered after
+  rtrends was in a very advanced stage. But rtrends has many extra
+  feartures, like search for categories, repeated search in case of non
+  response from server, easy find of peak dates and some visualization
+  tools.
+- [gtrendshealth](https://cran.r-project.org/web/packages/gtrendshealth/index.html):
+  “Connects to the ‘Google Trends for Health’”
+- [globaltrends](https://cran.r-project.org/web/packages/globaltrends/index.html):
+  “offers insights such as degree of internationalization of firms and
+  organizations or dissemination of political, social, or technological
+  trends across the globe or within single countries”.
+- [PytrendsLongitudinalR](https://cran.r-project.org/web/packages/PytrendsLongitudinalR/index.html)
+  “‘Google Trends’ provides cross-sectional and time-series data on
+  searches, but lacks readily available longitudinal data. Researchers,
+  who want to create longitudinal ‘Google Trends’ on their own, face
+  practical challenges, such as normalized counts that make it difficult
+  to combine cross-sectional and time-series data and limitations in
+  data formats and timelines that limit data granularity over extended
+  time periods. This package addresses these issues and enables
+  researchers to generate longitudinal ‘Google Trends’ data. This
+  package is built on ‘pytrends’, a Python library that acts as the
+  unofficial ‘Google Trends API’ to collect ‘Google Trends’ data.”
+- [gchartsmap](https://github.com/odeleongt/gchartsmap). “Access ‘Google
+  Charts’ Map Data. This package connects to the ‘Google Charts’
+  geographic data resources, allowing the user to download contents to
+  use as a reference for related services like ‘Google Trends’.”

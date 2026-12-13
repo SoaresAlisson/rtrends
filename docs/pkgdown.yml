@@ -1,6 +1,14 @@
-pandoc: 3.1.12.1
-pkgdown: 2.1.1
+pandoc: 3.1.11.1
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  first_steps: first_steps.html
-last_built: 2025-04-14T17:01Z
+  index: index.html
+  plotting: plotting.html
+  search_categories: search_categories.html
+  search_keywords: search_keywords.html
+  time_zones: time_zones.html
+  trending: trending.html
+last_built: 2026-12-13T15:21Z
+urls:
+  reference: https://soaresalisson.github.io/rtrends/reference
+  article: https://soaresalisson.github.io/rtrends/articles
